@@ -3,7 +3,7 @@ from typing import Any, Optional
 from typing import cast as typing_cast
 
 from sqlalchemy import BIGINT, ColumnElement, Integer, Table
-from sqlalchemy.dialects.postgresql import JSONB, insert
+from sqlalchemy.dialects.postgresql import JSONB, distinct_on, insert
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import AsyncConnection
 from sqlalchemy.sql import Join, and_, case, cast, false, func, or_, select
@@ -75,7 +75,7 @@ async def get_war_board_quest_details(
 ) -> list[QuestDetail]:
     stmt = (
         select(rayshiftQuest.c.questDetail)
-        .distinct(rayshiftQuestHash.c.questHash)
+        .ext(distinct_on(rayshiftQuestHash.c.questHash))
         .select_from(
             rayshiftQuest.join(
                 rayshiftQuestHash,
@@ -107,7 +107,8 @@ async def get_all_quest_hashes(
         where_conds.append(quest_select_or(questSelect))
 
     stmt = (
-        select(rayshiftQuestHash.c.questHash.distinct())
+        select(rayshiftQuestHash.c.questHash)
+        .distinct()
         .select_from(
             rayshiftQuestHash.join(
                 rayshiftQuest,
@@ -370,21 +371,18 @@ async def get_all_support_servants(
         min_query_id=min_query_id,
     )
 
+    user_svt = func.jsonb_array_elements(
+        rayshiftQuest.c.questDetail["userSvt"], type_=JSONB
+    )
     user_svt_cte = (
-        select(
-            (
-                func.jsonb_array_elements(
-                    rayshiftQuest.c.questDetail["userSvt"], type_=JSONB
-                )
-                - "id"
-            ).label("user_svt")
-        )
+        select(user_svt.op("-")("id").label("user_svt"))
         .select_from(select_detail.select_from)
         .where(and_(*select_detail.where_conds))
         .cte(name="user_svt")
     )
     stmt = (
-        select(user_svt_cte.c.user_svt.distinct())
+        select(user_svt_cte.c.user_svt)
+        .distinct()
         .select_from(user_svt_cte)
         .where(user_svt_cte.c.user_svt["commandCardParam"] != cast("null", JSONB))
     )
