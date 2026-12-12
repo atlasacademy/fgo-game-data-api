@@ -189,7 +189,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
             "Restart the Gunicorn master to load the updated dependencies."
         )
 
-    async with Redis.from_url(str(settings.redisdsn)) as redis:
+    async with Redis.from_url(str(settings.redisdsn), max_connections=500) as redis:
         FastAPICache.init(
             RedisBackend(redis),
             prefix=f"{settings.redis_prefix}:cache",
