@@ -1,4 +1,4 @@
-from typing import Iterable, Optional, Type, TypeVar, Union
+from typing import Any, Iterable, Optional, Type, TypeVar, Union
 
 from sqlalchemy import Table
 from sqlalchemy.exc import DBAPIError
@@ -294,8 +294,8 @@ from ...schemas.raw import (
 )
 from .utils import fetch_one
 
-schema_map_fetch_one: dict[  # type:ignore
-    Type[BaseModelORJson], tuple[Table, ColumnElement]
+schema_map_fetch_one: dict[
+    Type[BaseModelORJson], tuple[Table, ColumnElement[Any]]
 ] = {
     MstSvt: (mstSvt, mstSvt.c.id),
     MstCv: (mstCv, mstCv.c.id),
@@ -348,8 +348,8 @@ async def get_one(
     return None
 
 
-schema_table_fetch_all: dict[  # type:ignore
-    Type[BaseModelORJson], tuple[Table, ColumnElement, ColumnElement]
+schema_table_fetch_all: dict[
+    Type[BaseModelORJson], tuple[Table, ColumnElement[Any], ColumnElement[Any]]
 ] = {
     MstSvtCard: (mstSvtCard, mstSvtCard.c.svtId, mstSvtCard.c.cardId),
     MstSvtCardAdd: (mstSvtCardAdd, mstSvtCardAdd.c.svtId, mstSvtCardAdd.c.cardId),
@@ -656,8 +656,8 @@ async def get_all(
     return [schema.from_orm(db_row) for db_row in result.fetchall()]
 
 
-schema_table_fetch_all_multiple: dict[  # type:ignore
-    Type[BaseModelORJson], tuple[Table, ColumnElement, list[ColumnElement]]
+schema_table_fetch_all_multiple: dict[
+    Type[BaseModelORJson], tuple[Table, ColumnElement[Any], list[ColumnElement[Any]]]
 ] = {
     MstSpot: (mstSpot, mstSpot.c.mapId, [mstSpot.c.id]),
     MstBlankEarthSpot: (
@@ -878,8 +878,8 @@ async def get_all_multiple(
     return [schema.from_orm(db_row) for db_row in result.fetchall()]
 
 
-schema_map_fetch_everything: dict[  # type:ignore
-    Type[BaseModelORJson], tuple[Table, ColumnElement]
+schema_map_fetch_everything: dict[
+    Type[BaseModelORJson], tuple[Table, ColumnElement[Any]]
 ] = {
     MstWar: (mstWar, mstWar.c.id),
     MstEvent: (mstEvent, mstEvent.c.id),

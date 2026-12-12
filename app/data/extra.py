@@ -39,7 +39,7 @@ MASH_NAME = {
 
 
 def is_Mash_Valentine_equip(region: Region, comment: str) -> bool:
-    header = comment.split("\n")[0]
+    header = comment.split("\n", maxsplit=1)[0]
     return VALENTINE_NAME[region] in header and MASH_NAME[region] in header
 
 
