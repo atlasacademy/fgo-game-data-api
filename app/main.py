@@ -6,7 +6,7 @@ import tomllib
 from math import ceil
 from typing import Any, Awaitable, Callable, Optional
 
-import orjson
+import meteorjson
 import uvicorn
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -259,9 +259,9 @@ def custom_key_builder(
     region = get_region(static_args, static_kwargs)
 
     try:
-        args_dump = orjson.dumps(static_args)
-        kwargs_dump = orjson.dumps(static_kwargs)
-    except TypeError:  # orjson can't dump 64+ bit int
+        args_dump = meteorjson.dumps(static_args)
+        kwargs_dump = meteorjson.dumps(static_kwargs)
+    except TypeError:  # meteorjson can't dump 64+ bit int
         args_dump = json.dumps(static_args).encode("utf-8")
         kwargs_dump = json.dumps(static_kwargs).encode("utf-8")
 

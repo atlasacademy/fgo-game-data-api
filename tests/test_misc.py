@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-import orjson
+import meteorjson
 import pytest
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncConnection
@@ -98,7 +98,7 @@ def test_list_exclude() -> None:
     excluded_keys = {"profile"}
     json_data = list_string_exclude([test_data], exclude=excluded_keys)
     for key in excluded_keys:
-        assert key not in orjson.loads(json_data)
+        assert key not in meteorjson.loads(json_data)
 
 
 def test_voice_lang_en() -> None:

@@ -1,7 +1,7 @@
 from collections import defaultdict
 from typing import Any, Iterable, Optional
 
-import orjson
+import meteorjson
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncConnection
 
@@ -605,14 +605,14 @@ async def get_servant_entity(
     }
     for limit in mstSvtLimit:
         try:
-            strParam = orjson.loads(limit.strParam)
+            strParam = meteorjson.loads(limit.strParam)
             for field_name in (
                 "changeGraphCommonReleaseId",
                 "changeIconCommonReleaseId",
             ):
                 if field_name in strParam:
                     common_release_ids.add(strParam[field_name])
-        except orjson.JSONDecodeError:  # pragma: no cover
+        except meteorjson.JSONDecodeError:  # pragma: no cover
             pass
     if mstSvtAdd and "overwriteClassImageId" in mstSvtAdd.script:
         overwrite_infos: list[list[int]] = mstSvtAdd.script["overwriteClassImageId"]

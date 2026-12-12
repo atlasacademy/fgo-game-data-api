@@ -1,7 +1,7 @@
 import functools
 from typing import Any, Iterable, Optional, Union
 
-import orjson
+import meteorjson
 from sqlalchemy import CTE, Integer, Label, Table
 from sqlalchemy.dialects.postgresql import array_agg
 from sqlalchemy.exc import DBAPIError
@@ -387,7 +387,7 @@ async def get_quest_phase_search(
 
         for script in enemy_script:
             try:
-                parsed_script = orjson.loads(script)
+                parsed_script = meteorjson.loads(script)
                 where_clause.append(
                     or_(
                         deck_enemyScript_contain("enemyDeck", parsed_script),
@@ -397,7 +397,7 @@ async def get_quest_phase_search(
                         deck_enemyScript_contain("aiNpcDeck", parsed_script, False),
                     )
                 )
-            except orjson.JSONDecodeError:
+            except meteorjson.JSONDecodeError:
                 pass
 
     quest_search_stmt = (

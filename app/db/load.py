@@ -5,7 +5,7 @@ from typing import Any, NamedTuple, Optional, Sequence, Union
 from urllib.parse import quote
 
 import httpx
-import orjson
+import meteorjson
 import sqlalchemy
 from loguru import logger
 from pydantic import DirectoryPath
@@ -166,39 +166,39 @@ def load_skill_td_lv(
     mstBuffId = get_buff_with_classrelation(gamedata_path)
 
     with open(master_folder / "mstFunc.json", "rb") as fp:
-        mstFunc_data = orjson.loads(fp.read())
+        mstFunc_data = meteorjson.loads(fp.read())
         mstFuncId = {func["id"]: func for func in mstFunc_data}
 
     mstFuncGroupId = defaultdict(list)
     with open(master_folder / "mstFuncGroup.json", "rb") as fp:
-        mstFuncGroup_data = orjson.loads(fp.read())
+        mstFuncGroup_data = meteorjson.loads(fp.read())
         for funcGroup in mstFuncGroup_data:
             mstFuncGroupId[funcGroup["funcId"]].append(funcGroup)
 
     with open(master_folder / "mstSkillLv.json", "rb") as fp:
-        mstSkillLv_data = orjson.loads(fp.read())
+        mstSkillLv_data = meteorjson.loads(fp.read())
 
     group_overwrite_file = master_folder / "mstSkillGroupOverwrite.json"
     if group_overwrite_file.exists():
         with open(group_overwrite_file, "rb") as fp:
-            mstSkillGroupOverwrite_data = orjson.loads(fp.read())
+            mstSkillGroupOverwrite_data = meteorjson.loads(fp.read())
     else:
         mstSkillGroupOverwrite_data = []
 
     with open(master_folder / "mstTreasureDeviceLv.json", "rb") as fp:
-        mstTreasureDeviceLv_data = orjson.loads(fp.read())
+        mstTreasureDeviceLv_data = meteorjson.loads(fp.read())
 
     board_cs_path = master_folder / "mstClassBoardCommandSpell.json"
     if board_cs_path.exists():
         with open(board_cs_path, "rb") as fp:
-            mstClassBoardCommandSpell_data = orjson.loads(fp.read())
+            mstClassBoardCommandSpell_data = meteorjson.loads(fp.read())
     else:
         mstClassBoardCommandSpell_data = []
 
     cs_path = master_folder / "mstCommandSpell.json"
     if cs_path.exists():
         with open(cs_path, "rb") as fp:
-            mstCommandSpell_data = orjson.loads(fp.read())
+            mstCommandSpell_data = meteorjson.loads(fp.read())
     else:
         mstCommandSpell_data = []
 
@@ -350,7 +350,7 @@ def load_script_list(
             script_list = [line.strip() for line in fp.readlines()]
 
         with open(repo_folder / "master" / "mstQuest.json", "rb") as bfp:
-            mstQuest = orjson.loads(bfp.read())
+            mstQuest = meteorjson.loads(bfp.read())
 
         all_quest_ids = {quest["id"]: quest for quest in mstQuest}
 
@@ -428,7 +428,7 @@ def load_subtitle(
     subtitle_json = master_folder / "globalNewMstSubtitle.json"
     if subtitle_json.exists():
         with open(subtitle_json, "rb") as fp:
-            globalNewMstSubtitle = orjson.loads(fp.read())
+            globalNewMstSubtitle = meteorjson.loads(fp.read())
 
         for subtitle in globalNewMstSubtitle:
             subtitle["svtId"] = get_subtitle_svtId(subtitle["id"])
@@ -578,7 +578,7 @@ def update_db(region_path: dict[Region, DirectoryPath]) -> None:  # pragma: no c
                     table_json = master_folder / f"{table.name}.json"
                     if table_json.exists():
                         with open(table_json, "rb") as fp:
-                            data: list[dict[str, Any]] = orjson.loads(fp.read())
+                            data: list[dict[str, Any]] = meteorjson.loads(fp.read())
 
                         if data:
                             different_columns = diff_column_schemas(data, table)

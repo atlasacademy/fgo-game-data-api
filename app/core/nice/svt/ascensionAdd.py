@@ -1,6 +1,6 @@
 from typing import cast
 
-import orjson
+import meteorjson
 from pydantic import HttpUrl
 
 from ....config import Settings
@@ -79,7 +79,7 @@ def get_nice_ascensionAdd(
         ascensionAdd["lvMax"]["ascension"][limit.limitCount] = limit.lvMax
         ascensionAdd["rarity"]["ascension"][limit.limitCount] = limit.rarity
         try:
-            strParam = orjson.loads(limit.strParam)
+            strParam = meteorjson.loads(limit.strParam)
             if "changeGraphCommonReleaseId" in strParam:
                 nice_release = [
                     get_nice_common_release(cr)
@@ -116,7 +116,7 @@ def get_nice_ascensionAdd(
                 )
                 ascensionAdd["faceChange"]["ascension"][limit.limitCount] = asset_url
 
-        except orjson.JSONDecodeError:  # pragma: no cover
+        except meteorjson.JSONDecodeError:  # pragma: no cover
             pass
 
     for limitAdd in raw_svt.mstSvtLimitAdd:

@@ -1,4 +1,4 @@
-import orjson
+import meteorjson
 import pytest
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio.engine import AsyncConnection
@@ -639,7 +639,7 @@ class TestServantSpecial:
 
         test_script = {"kill": 3, "changeAttri": 2, "forceDropItem": 1}
         parsed_script = get_enemy_script(test_script).json(exclude_unset=True)
-        assert orjson.loads(parsed_script) == {
+        assert meteorjson.loads(parsed_script) == {
             "changeAttri": "sky",
             "deathType": "effect",
             "forceDropItem": True,
@@ -766,7 +766,7 @@ def test_nice_voice_summon_script() -> None:
     )
 
     expected = get_response_data("test_data_nice", "svt_voice_summon_script")
-    assert orjson.loads(nice_voice.json()) == expected
+    assert meteorjson.loads(nice_voice.json()) == expected
 
 
 def test_asset_set_url() -> None:

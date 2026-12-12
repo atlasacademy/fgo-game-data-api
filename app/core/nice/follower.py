@@ -1,7 +1,7 @@
 import asyncio
 from dataclasses import dataclass
 
-import orjson
+import meteorjson
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from ...core.basic import (
@@ -51,7 +51,7 @@ def get_nice_follower_traits(followerIndividuality: str) -> list[NiceTrait]:
     if followerIndividuality == "NONE":
         return []
 
-    return [get_nice_trait(trait) for trait in orjson.loads(followerIndividuality)]
+    return [get_nice_trait(trait) for trait in meteorjson.loads(followerIndividuality)]
 
 
 def get_nice_follower_skills(
@@ -123,13 +123,13 @@ def get_nice_follower_misc(
 def get_nice_follower_script(npcScript: str) -> SupportServantScript:
     script = SupportServantScript()
     try:
-        parsed = orjson.loads(npcScript)
+        parsed = meteorjson.loads(npcScript)
 
         if "dispLimitCount" in parsed:
             script.dispLimitCount = int(parsed["dispLimitCount"])
         if "eventDeckIndex" in parsed:
             script.eventDeckIndex = int(parsed["eventDeckIndex"])
-    except orjson.JSONDecodeError:  # pragma: no cover
+    except meteorjson.JSONDecodeError:  # pragma: no cover
         pass
 
     return script

@@ -1,6 +1,6 @@
 from typing import Type, TypeVar
 
-import orjson
+import meteorjson
 from pydantic import DirectoryPath
 
 from ..schemas.base import BaseModelORJson
@@ -108,5 +108,5 @@ def load_master_data(
         return []
 
     with open(file_loc, "rb") as fp:
-        data = orjson.loads(fp.read())
+        data = meteorjson.loads(fp.read())
     return [model.model_validate(item) for item in data]

@@ -6,7 +6,7 @@ from typing import Any, Iterable, Union
 
 import aiofiles
 import httpx
-import orjson
+import meteorjson
 import psutil
 from fastapi.concurrency import run_in_threadpool
 from git import Repo
@@ -102,7 +102,7 @@ async def dump_normal(
     export_path: Path, file_name: str, data: Any
 ) -> None:  # pragma: no cover
     async with aiofiles.open(export_path / f"{file_name}.json", "wb") as fp:
-        await fp.write(orjson.dumps(data, option=orjson.OPT_NON_STR_KEYS))
+        await fp.write(meteorjson.dumps(data, option=meteorjson.OPT_NON_STR_KEYS))
 
 
 async def dump_orjson(
@@ -700,7 +700,7 @@ async def generate_exports(
                 info_path = export_path / "info.json"
                 if info_path.exists():
                     repo_info = RepoInfo.model_validate(
-                        orjson.loads(info_path.read_bytes())
+                        meteorjson.loads(info_path.read_bytes())
                     )
 
             export_info = await get_region_version(redis, region)
@@ -784,7 +784,7 @@ async def get_region_info(
     }
 
     with open(region_folder / "gamedatatop.json", "rb") as fp:
-        gametop = orjson.loads(fp.read())
+        gametop = meteorjson.loads(fp.read())
         response: dict[str, Any] = gametop["response"][0]["success"]
         if region in (Region.CN, Region.TW):
             export_info |= {"dataVer": response["version"]}
@@ -795,7 +795,7 @@ async def get_region_info(
             }
         if region in (Region.JP, Region.NA, Region.KR):
             with open(region_folder / "metadata" / "assetbundle.json") as fp:
-                export_info["assetbundle"] = orjson.loads(fp.read())
+                export_info["assetbundle"] = meteorjson.loads(fp.read())
 
     return export_info
 

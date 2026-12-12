@@ -1,7 +1,7 @@
 import itertools
 from collections import defaultdict
 
-import orjson
+import meteorjson
 from pydantic import HttpUrl
 
 from ....config import Settings
@@ -282,7 +282,7 @@ def get_svt_extraAssets(
         for svt_limit in raw_svt.mstSvtLimit:
             if svt_limit.strParam != "":
                 try:
-                    strParam = orjson.loads(svt_limit.strParam)
+                    strParam = meteorjson.loads(svt_limit.strParam)
                     if "saintGraphImageId" in strParam:
                         # image_id = strParam["saintGraphImageId"]
                         # base_settings_name = dict(i=image_id, **base_settings)
@@ -335,7 +335,7 @@ def get_svt_extraAssets(
                             ),
                             costume_ids,
                         )
-                except orjson.JSONDecodeError:  # pragma: no cover
+                except meteorjson.JSONDecodeError:  # pragma: no cover
                     pass
 
         if raw_svt.mstSvtAdd and "additionExpandImage" in raw_svt.mstSvtAdd.script:

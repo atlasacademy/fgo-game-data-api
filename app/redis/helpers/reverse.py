@@ -1,6 +1,6 @@
 from enum import StrEnum
 
-import orjson
+import meteorjson
 
 from ...config import Settings
 from ...schemas.common import Region
@@ -28,7 +28,7 @@ async def get_reverse_ids(
     item_redis = await redis.hget(redis_key, str(item_id))
 
     if item_redis:
-        id_list: list[int] = orjson.loads(zstd_decompress(item_redis))
+        id_list: list[int] = meteorjson.loads(zstd_decompress(item_redis))
         return id_list
 
     return []

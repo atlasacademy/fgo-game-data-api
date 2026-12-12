@@ -2,7 +2,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable
 
-import orjson
+import meteorjson
 from loguru import logger
 from pydantic import DirectoryPath
 
@@ -37,9 +37,9 @@ async def load_pydantic_object(
             table_json = master_folder / "master" / f"{master_file}.json"
             if master_file != "mstBuff" and table_json.exists():
                 with open(table_json, "rb") as fp:
-                    master_data: list[dict[str, Any]] = orjson.loads(fp.read())
+                    master_data: list[dict[str, Any]] = meteorjson.loads(fp.read())
                 redis_data = {
-                    item[id_field]: zstd_compress(orjson.dumps(item))
+                    item[id_field]: zstd_compress(meteorjson.dumps(item))
                     for item in master_data
                 }
                 redis_key = f"{redis_prefix}:{region.name}:{master_file}"
@@ -97,7 +97,7 @@ async def load_reverse_data(
         for data in reverse_data_detail:
             reverse_data = data.dataFunc(gamedata_path)
             redis_data = {
-                str(k): zstd_compress(orjson.dumps(v)) for k, v in reverse_data.items()
+                str(k): zstd_compress(meteorjson.dumps(v)) for k, v in reverse_data.items()
             }
             redis_key = f"{redis_prefix}:{region.name}:{data.key.name}"
             await redis.delete(redis_key)
