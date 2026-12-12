@@ -4069,6 +4069,22 @@ files = [
 types-setuptools = "*"
 
 [[package]]
+name = "types-gunicorn"
+version = "27.0.1.20261206"
+description = "Typing stubs for gunicorn"
+optional = false
+python-versions = ">=3.10"
+groups = ["dev"]
+files = [
+    {file = "types_gunicorn-27.0.1.20261206-py3-none-any.whl", hash = "sha256:b08ce6692dc3d13f678934151f637b799757227c58c03a876986bed1f9dfb641"},
+    {file = "types_gunicorn-27.0.1.20261206.tar.gz", hash = "sha256:d49a16e6251866789124e349b8eeafbf89f3a01b5c57c6a4570ec5467536a08d"},
+]
+
+[package.extras]
+all = ["types-gevent"]
+gevent = ["types-gevent"]
+
+[[package]]
 name = "types-psutil"
 version = "7.2.2.20261206"
 description = "Typing stubs for psutil"
@@ -4607,4 +4623,4 @@ cffi = ["cffi (>=2.1.0) ; platform_python_implementation != \"PyPy\""]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "5d56f2953932e9056aa3ee9e7cafa392585ce27ad36906f2a49867a7a351f667"
+content-hash = "a38136c820f96694481fa870c0d305a9e686c29ddef4d3a128c43ecc0d8ef7b7"

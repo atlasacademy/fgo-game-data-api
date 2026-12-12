@@ -1,6 +1,8 @@
 from pathlib import Path
 
 import pytest
+import uvicorn
+from asgi_lifespan import LifespanManager
 from httpx import ASGITransport, AsyncClient
 
 from app.config import Settings
@@ -8,6 +10,14 @@ from app.main import app
 
 file_path = Path(__file__).resolve().parents[1]
 settings = Settings()
+
+
+@pytest.mark.asyncio
+async def test_stale_uvicorn_worker(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(uvicorn, "__version__", "0.40.0")
+    with pytest.raises(RuntimeError, match="Restart the Gunicorn master"):
+        async with LifespanManager(app):
+            pytest.fail("A worker with a stale Uvicorn config accepted startup")
 
 
 @pytest.mark.asyncio

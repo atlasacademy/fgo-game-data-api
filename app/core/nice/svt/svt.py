@@ -362,8 +362,8 @@ async def get_nice_servant(
 
     if raw_svt.mstSvtAdd and "overwriteClassImageId" in raw_svt.mstSvtAdd.script:
         nice_svt_script["overwriteClassImageId"] = []
+        overwrite_info: list[int]
         for overwrite_info in raw_svt.mstSvtAdd.script["overwriteClassImageId"]:
-            overwrite_info: list[int]
             if not overwrite_info:
                 continue
             image_id = overwrite_info[0]

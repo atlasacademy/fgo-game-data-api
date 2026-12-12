@@ -3,6 +3,9 @@ import json
 import pickle
 import time
 import tomllib
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from importlib.metadata import version
 from math import ceil
 from typing import Any, Awaitable, Callable, Optional
 
@@ -176,7 +179,37 @@ with open(project_root / "pyproject.toml", "rb") as f:
     pyproject_toml = tomllib.load(f)
 
 
+@asynccontextmanager
+async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+    # A reloaded Gunicorn worker can inherit an old Config and import new protocols.
+    installed = version("uvicorn")
+    if uvicorn.__version__ != installed:
+        raise RuntimeError(
+            f"Loaded Uvicorn {uvicorn.__version__}, but {installed} is installed. "
+            "Restart the Gunicorn master to load the updated dependencies."
+        )
+
+    async with Redis.from_url(str(settings.redisdsn)) as redis:
+        FastAPICache.init(
+            RedisBackend(redis),
+            prefix=f"{settings.redis_prefix}:cache",
+            expire=60 * 60 * 24 * 7,
+            key_builder=custom_key_builder,
+            coder=PickleCoder,
+        )
+        application.state.redis = redis
+        try:
+            yield
+        finally:
+            FastAPICache.reset()
+            for engine in engines.values():
+                engine.dispose()
+            for async_engine in async_engines.values():
+                await async_engine.dispose()
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="FGO game data API",
     description=app_description,
     version=pyproject_toml["project"]["version"],
@@ -285,27 +318,6 @@ class PickleCoder(Coder):  # pragma: no cover
     @classmethod
     def decode(cls, value: bytes) -> Any:
         return pickle.loads(zstd_decompress(value))
-
-
-@app.on_event("startup")
-async def startup() -> None:
-    redis = await Redis.from_url(str(settings.redisdsn))
-    FastAPICache.init(
-        RedisBackend(redis),
-        prefix=f"{settings.redis_prefix}:cache",
-        expire=60 * 60 * 24 * 7,
-        key_builder=custom_key_builder,
-        coder=PickleCoder,
-    )
-    app.state.redis = redis
-
-
-@app.on_event("shutdown")
-async def shutdown() -> None:
-    for engine in engines.values():
-        engine.dispose()
-    for async_engine in async_engines.values():
-        await async_engine.dispose()
 
 
 app.include_router(nice.router)

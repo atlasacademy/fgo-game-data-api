@@ -11,12 +11,11 @@ from app.data.custom_mappings import Translation
 from app.data.script import get_script_path, get_script_text_only, remove_brackets
 from app.db.load import get_SkillID_from_sval, get_Value_from_sval
 from app.routers.utils import list_string_exclude
-from app.schemas.common import Language, Region, ReverseDepth
+from app.schemas.common import Language, Region, RepoInfo, ReverseDepth
 from app.schemas.gameenums import FuncType
-from app.schemas.nice import NiceServant
 from app.schemas.raw import ScriptJsonInfo, get_subtitle_svtId
 
-from .utils import get_response_data, get_text_data
+from .utils import get_text_data
 
 
 def test_subtitle_svtId() -> None:
@@ -92,13 +91,9 @@ def test_reverseDepth_str_comparison() -> None:
 
 
 def test_list_exclude() -> None:
-    test_data = NiceServant.parse_obj(
-        get_response_data("test_data_nice", "NA_Dantes_lore_costume")
-    )
-    excluded_keys = {"profile"}
-    json_data = list_string_exclude([test_data], exclude=excluded_keys)
-    for key in excluded_keys:
-        assert key not in meteorjson.loads(json_data)
+    items = [RepoInfo(hash="abc123", timestamp=1), RepoInfo(hash="def456", timestamp=2)]
+    json_data = list_string_exclude(items, exclude={"timestamp"})
+    assert meteorjson.loads(json_data) == [{"hash": "abc123"}, {"hash": "def456"}]
 
 
 def test_voice_lang_en() -> None:

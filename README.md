@@ -112,6 +112,13 @@ poetry shell
 
 ### Run the API server
 
+When upgrading dependencies in a live Gunicorn environment, stop the service
+before updating its virtual environment, then start it again. If dependencies
+have already changed, restart the entire service. A worker reload can inherit
+the old master's Uvicorn configuration and load newer HTTP protocol code,
+causing connections to fail with errors such as a missing `limit_connection_max_age`.
+Verify the restart by requesting `/openapi.json` through the running server.
+
 Run at the project root to start the API server:
 
 ```

@@ -794,8 +794,8 @@ async def get_region_info(
                 "dateVer": response["dateVer"],
             }
         if region in (Region.JP, Region.NA, Region.KR):
-            with open(region_folder / "metadata" / "assetbundle.json") as fp:
-                export_info["assetbundle"] = meteorjson.loads(fp.read())
+            asset_bundle = region_folder / "metadata" / "assetbundle.json"
+            export_info["assetbundle"] = meteorjson.loads(asset_bundle.read_bytes())
 
     return export_info
 

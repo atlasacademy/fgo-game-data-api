@@ -766,7 +766,7 @@ def test_nice_voice_summon_script() -> None:
     )
 
     expected = get_response_data("test_data_nice", "svt_voice_summon_script")
-    assert meteorjson.loads(nice_voice.json()) == expected
+    assert nice_voice.model_dump(mode="json") == expected
 
 
 def test_asset_set_url() -> None:
@@ -785,4 +785,6 @@ def test_asset_set_url() -> None:
         "cc": None,
         "equip": None,
         "story": None,
+        "imagePartsGroup": None,
+        "transformGroup": None,
     }
