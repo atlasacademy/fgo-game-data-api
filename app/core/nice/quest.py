@@ -726,6 +726,11 @@ async def get_nice_quest_phase(
                 questSelect=questSelect,
                 questHash=questHash,
                 rayshift_fallback=not quest_already_closed,
+                stage_call_ids={
+                    npc_id
+                    for stage in stages
+                    for npc_id in stage.script.get("call", [])
+                },
             )
 
         rayshift_quest_details = await quest_enemy_coro

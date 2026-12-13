@@ -33,6 +33,7 @@ async def get_rayshift_quest_db(
     phase: int,
     questSelect: list[int],
     questHash: str | None = None,
+    stage_call_ids: set[int] | None = None,
 ) -> list[QuestDetail]:
     where_conds = [
         rayshiftQuest.c.questId == quest_id,
@@ -46,6 +47,12 @@ async def get_rayshift_quest_db(
         where_conds.append(rayshiftQuestHash.c.questHash == questHash)
     else:
         order_by = [rayshiftQuestHash.c.questHash.desc(), *order_by]
+        if stage_call_ids:
+            # The enemy hash ignores callDeck. Prefer a battle that can resolve
+            # all scripted calls, even when they span multiple waves.
+            calls = [{"svts": [{"npcId": npc_id}]} for npc_id in sorted(stage_call_ids)]
+            matches_stage = rayshiftQuest.c.questDetail.contains({"callDeck": calls})
+            order_by.insert(0, matches_stage.desc())
 
     if questSelect:
         where_conds.append(quest_select_or(questSelect))

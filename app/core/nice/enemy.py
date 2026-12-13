@@ -295,6 +295,15 @@ def get_extra_decks(
 ) -> list[EnemyDeckInfo]:
     extra_decks: list[EnemyDeckInfo] = []
 
+    def add_deck(deck_type: DeckType, npc_id: int) -> None:
+        # A script can reference an NPC absent from this Rayshift battle.
+        deck = npc_id_map[deck_type].get(npc_id)
+        if deck is None:
+            return
+        deck_info = EnemyDeckInfo(deck_type, deck)
+        if deck_info not in extra_decks:
+            extra_decks.append(deck_info)
+
     for deck_type, deck_key in (
         (DeckType.CALL, "call"),
         (DeckType.SHIFT, "shift"),
@@ -305,16 +314,10 @@ def get_extra_decks(
         for enemy in deck_svts:
             if enemy.deck.enemyScript and deck_key in enemy.deck.enemyScript:
                 for npc_id in enemy.deck.enemyScript[deck_key]:
-                    deck_info = EnemyDeckInfo(deck_type, npc_id_map[deck_type][npc_id])
-                    if deck_info not in extra_decks:
-                        extra_decks.append(deck_info)
+                    add_deck(deck_type, npc_id)
 
-    if "call" in mstStage.script:
-        stage_call_npc_ids: list[int] = mstStage.script["call"]
-        for npc_id in stage_call_npc_ids:
-            deck_info = EnemyDeckInfo(DeckType.CALL, npc_id_map[DeckType.CALL][npc_id])
-            if deck_info not in extra_decks:
-                extra_decks.append(deck_info)
+    for npc_id in mstStage.script.get("call", []):
+        add_deck(DeckType.CALL, npc_id)
 
     return extra_decks
 
