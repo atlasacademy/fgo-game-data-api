@@ -1044,8 +1044,8 @@ export enum NiceShopType {
     EVENT_SVT_EQUIP = "eventSvtEquip",
     EXCHANGE_SVT_COIN = "exchangeSvtCoin",
     CLASS_BOARD_RESET = "classBoardReset",
-    EX_ROOM_SHOP = "exRoomShop",
-    EX_ROOM_SHOP_DAILY = "exRoomShopDaily",
+    ANGELIC_BAZAAR = "angelicBazaar",
+    ANGELIC_BAZAAR_DAILY = "angelicBazaarDaily",
 }
 
 export enum NicePayType {
@@ -2072,7 +2072,7 @@ export enum NiceMissionType {
     LIMITED = "limited",
     COMPLETE = "complete",
     RANDOM = "random",
-    EX_ROOM = "exRoom",
+    HELLISH_ORDEAL = "hellishOrdeal",
 }
 
 export enum NiceMissionRewardType {
@@ -2523,9 +2523,9 @@ export enum NiceItemTransitionType {
     REVIVAL_ITEM = "revivalItem",
     BLANK_EARTH_SCENARIO = "blankEarthScenario",
     LOGIN_BONUS = "loginBonus",
-    EX_ROOM_QUEST = "exRoomQuest",
-    EX_ROOM_MISSION = "exRoomMission",
-    EX_ROOM_SHOP = "exRoomShop",
+    HELLISH_QUEST = "hellishQuest",
+    HELLISH_MISSION = "hellishMission",
+    ANGELIC_BAZAAR = "angelicBazaar",
 }
 
 export enum NiceItemTransitionTargetValue {
@@ -2560,6 +2560,40 @@ export enum NiceSvtClassGroupType {
     NORMAL = "normal",
     OTHER = "other",
     ALL = "all",
+}
+
+export enum NiceSvtClassAttriType {
+    SABER = "saber",
+    ARCHER = "archer",
+    LANCER = "lancer",
+    RIDER = "rider",
+    CASTER = "caster",
+    ASSASSIN = "assassin",
+    BERSERKER = "berserker",
+    SHIELDER = "shielder",
+    RULER = "ruler",
+    ALTEREGO = "alterego",
+    AVENGER = "avenger",
+    SABER_2 = "saber2",
+    ARCHER_2 = "archer2",
+    LANCER_2 = "lancer2",
+    RIDER_2 = "rider2",
+    CASTER_2 = "caster2",
+    ASSASSIN_2 = "assassin2",
+    BERSERKER_2 = "berserker2",
+    BEAST_II = "beastIi",
+    BEAST_I = "beastI",
+    MOONCANCER = "mooncancer",
+    BEAST_III_R = "beastIiiR",
+    FOREIGNER = "foreigner",
+    BEAST_III_L = "beastIiiL",
+    PRETENDER = "pretender",
+    BEAST_IV = "beastIv",
+    BEAST = "beast",
+    OTHER = "other",
+    ALL = "all",
+    EXTRA1 = "extra1",
+    EXTRA2 = "extra2",
 }
 
 export enum NiceEventMissionCondDetailType {
@@ -2746,6 +2780,9 @@ export enum NiceQuestAfterActionCommand {
     BLANK_EARTH_OBJECT_HIDE_QUICK = "blankEarthObjectHideQuick",
     BLANK_EARTH_OBJECT_DISP_QUICK = "blankEarthObjectDispQuick",
     BLANK_EARTH_OBJECT_ANIM_QUICK = "blankEarthObjectAnimQuick",
+    BLANK_EARTH_INIT_FOCUS_SPOT = "blankEarthInitFocusSpot",
+    BLANK_EARTH_INIT_FOCUS_COORD = "blankEarthInitFocusCoord",
+    BLANK_EARTH_INIT_FOCUS_GIMMICK = "blankEarthInitFocusGimmick",
     EVENT_EFFECT_PLAY = "eventEffectPlay",
     CHANGE_DISP_STATE_QUEST_BOARD = "changeDispStateQuestBoard",
     EVENT_UI_DISABLE = "eventUiDisable",

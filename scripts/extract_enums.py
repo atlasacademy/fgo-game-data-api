@@ -1,4 +1,6 @@
 import argparse
+import keyword
+import re
 
 from black import FileMode, format_str
 
@@ -26,22 +28,9 @@ def convert_name(name: str) -> str:
 
 
 RAW_NAME_OVERRIDE = {
-    "BattleFieldEnvironmentDataGrantType": {
-        "None": "None_",
-    },
-    "BattleBranchSkillCondBranchType": {
-        "None": "None_",
-    },
-    "BattleScriptActionActorType": {
-        "None": "None_",
-    },
-    "FieldBuffApplyTargetType": {
-        "None": "None_",
-    },
-    "FuncTriggerActorTargetFlag": {
-        "None": "None_",
-    },
     "SvtFrameType": {"DEFAULT": "SILVER"},
+    "SvtClassAttriType": {"ASSASIN": "ASSASSIN"},
+    "MissionType": {"HELISH_ORDEAL": "HELLISH_ORDEAL"},
 }
 
 
@@ -57,9 +46,12 @@ def enum_to_dict(cstype: list[str], raw_class_name: str) -> dict[int, str]:
         splitted = enum_item.split(" = ")
         i = int(splitted[1])
         enum_item = splitted[0].split()[-1].strip()
-        enum_dict[i] = RAW_NAME_OVERRIDE.get(raw_class_name, {}).get(
+        enum_item = RAW_NAME_OVERRIDE.get(raw_class_name, {}).get(
             enum_item, enum_item
         )
+        if keyword.iskeyword(enum_item):
+            enum_item += "_"
+        enum_dict[i] = enum_item
     enum_dict |= RAW_EXTRA_ITEMS.get(raw_class_name, {})
     return {k: enum_dict[k] for k in sorted(enum_dict.keys(), key=abs)}
 
@@ -787,6 +779,13 @@ ENUMS: list[tuple[str, str, str, str, str]] = [
         "SVT_CLASS_GROUP_TYPE_NAME",
     ),
     (
+        "SvtClassAttri.TYPE",
+        "SvtClassAttriType",
+        "NiceSvtClassAttriType",
+        "Svt Class Attri Type",
+        "SVT_CLASS_ATTRI_TYPE_NAME",
+    ),
+    (
         "EventMissionCondDetailEntity.MissionCondType",
         "EventMissionCondDetailType",
         "NiceEventMissionCondDetailType",
@@ -923,9 +922,10 @@ ENUMS: list[tuple[str, str, str, str, str]] = [
 ]
 
 
-cs_signatures: dict[str, str] = {
-    f"public enum {enum[0]}": enum[0] for enum in ENUMS
-} | {f"private enum {enum[0]}": enum[0] for enum in ENUMS}
+ENUM_DECLARATION = re.compile(
+    r"^(?:(?:public|private|internal|protected|file)\s+)*enum\s+(\S+)\s*$"
+)
+TRACKED_ENUMS: set[str] = {enum[0] for enum in ENUMS}
 
 
 def main(dump_path: str, gameenums_path: str, typescript_path: str = "") -> None:
@@ -940,13 +940,13 @@ def main(dump_path: str, gameenums_path: str, typescript_path: str = "") -> None
 
     for line in lines:
         if not in_recording_mode:
-            for signature, _in_recording_signature in cs_signatures.items():
-                if line.strip() == signature:
-                    in_recording_signature = _in_recording_signature
-                    print(f"Found {in_recording_signature}")
-                    enum_lines = []
-                    in_recording_mode = True
-                    continue
+            match = ENUM_DECLARATION.match(line.strip())
+            if match and match.group(1) in TRACKED_ENUMS:
+                in_recording_signature = match.group(1)
+                print(f"Found {in_recording_signature}")
+                enum_lines = []
+                in_recording_mode = True
+                continue
         elif line.startswith("}"):
             all_cs_enums[in_recording_signature] = enum_lines
             in_recording_mode = False
@@ -955,7 +955,7 @@ def main(dump_path: str, gameenums_path: str, typescript_path: str = "") -> None
             if "public const" in line:
                 enum_lines.append(line.strip())
 
-    not_found = cs_signatures.values() - all_cs_enums.keys()
+    not_found = TRACKED_ENUMS - all_cs_enums.keys()
     for not_found_enum in not_found:
         print(f"Can't find {not_found_enum}")
 

@@ -2544,8 +2544,8 @@ class ShopType(IntEnum):
     EVENT_SVT_EQUIP = 16
     EXCHANGE_SVT_COIN = 17
     CLASS_BOARD_RESET = 18
-    EX_ROOM_SHOP = 19
-    EX_ROOM_SHOP_DAILY = 20
+    ANGELIC_BAZAAR = 19
+    ANGELIC_BAZAAR_DAILY = 20
 
 
 class NiceShopType(StrEnum):
@@ -2570,8 +2570,8 @@ class NiceShopType(StrEnum):
     eventSvtEquip = "eventSvtEquip"
     exchangeSvtCoin = "exchangeSvtCoin"
     classBoardReset = "classBoardReset"
-    exRoomShop = "exRoomShop"
-    exRoomShopDaily = "exRoomShopDaily"
+    angelicBazaar = "angelicBazaar"
+    angelicBazaarDaily = "angelicBazaarDaily"
 
 
 SHOP_TYPE_NAME: dict[int, NiceShopType] = {
@@ -2594,8 +2594,8 @@ SHOP_TYPE_NAME: dict[int, NiceShopType] = {
     16: NiceShopType.eventSvtEquip,
     17: NiceShopType.exchangeSvtCoin,
     18: NiceShopType.classBoardReset,
-    19: NiceShopType.exRoomShop,
-    20: NiceShopType.exRoomShopDaily,
+    19: NiceShopType.angelicBazaar,
+    20: NiceShopType.angelicBazaarDaily,
 }
 
 
@@ -5725,7 +5725,7 @@ class MissionType(IntEnum):
     LIMITED = 5
     COMPLETE = 6
     RANDOM = 7
-    EX_ROOM = 8
+    HELLISH_ORDEAL = 8
 
 
 class NiceMissionType(StrEnum):
@@ -5739,7 +5739,7 @@ class NiceMissionType(StrEnum):
     limited = "limited"
     complete = "complete"
     random = "random"
-    exRoom = "exRoom"
+    hellishOrdeal = "hellishOrdeal"
 
 
 MISSION_TYPE_NAME: dict[int, NiceMissionType] = {
@@ -5751,7 +5751,7 @@ MISSION_TYPE_NAME: dict[int, NiceMissionType] = {
     5: NiceMissionType.limited,
     6: NiceMissionType.complete,
     7: NiceMissionType.random,
-    8: NiceMissionType.exRoom,
+    8: NiceMissionType.hellishOrdeal,
 }
 
 
@@ -7179,9 +7179,9 @@ class ItemTransitionType(IntEnum):
     REVIVAL_ITEM = 17
     BLANK_EARTH_SCENARIO = 18
     LOGIN_BONUS = 19
-    EX_ROOM_QUEST = 20
-    EX_ROOM_MISSION = 21
-    EX_ROOM_SHOP = 22
+    HELLISH_QUEST = 20
+    HELLISH_MISSION = 21
+    ANGELIC_BAZAAR = 22
 
 
 class NiceItemTransitionType(StrEnum):
@@ -7207,9 +7207,9 @@ class NiceItemTransitionType(StrEnum):
     revivalItem = "revivalItem"
     blankEarthScenario = "blankEarthScenario"
     loginBonus = "loginBonus"
-    exRoomQuest = "exRoomQuest"
-    exRoomMission = "exRoomMission"
-    exRoomShop = "exRoomShop"
+    hellishQuest = "hellishQuest"
+    hellishMission = "hellishMission"
+    angelicBazaar = "angelicBazaar"
 
 
 ITEM_TRANSITION_TYPE_NAME: dict[int, NiceItemTransitionType] = {
@@ -7233,9 +7233,9 @@ ITEM_TRANSITION_TYPE_NAME: dict[int, NiceItemTransitionType] = {
     17: NiceItemTransitionType.revivalItem,
     18: NiceItemTransitionType.blankEarthScenario,
     19: NiceItemTransitionType.loginBonus,
-    20: NiceItemTransitionType.exRoomQuest,
-    21: NiceItemTransitionType.exRoomMission,
-    22: NiceItemTransitionType.exRoomShop,
+    20: NiceItemTransitionType.hellishQuest,
+    21: NiceItemTransitionType.hellishMission,
+    22: NiceItemTransitionType.angelicBazaar,
 }
 
 
@@ -7350,6 +7350,111 @@ SVT_CLASS_GROUP_TYPE_NAME: dict[int, NiceSvtClassGroupType] = {
     1: NiceSvtClassGroupType.normal,
     2: NiceSvtClassGroupType.other,
     3: NiceSvtClassGroupType.all,
+}
+
+
+class SvtClassAttriType(IntEnum):
+    SABER = 1
+    ARCHER = 2
+    LANCER = 3
+    RIDER = 4
+    CASTER = 5
+    ASSASSIN = 6
+    BERSERKER = 7
+    SHIELDER = 8
+    RULER = 9
+    ALTEREGO = 10
+    AVENGER = 11
+    SABER_2 = 13
+    ARCHER_2 = 14
+    LANCER_2 = 15
+    RIDER_2 = 16
+    CASTER_2 = 17
+    ASSASSIN_2 = 18
+    BERSERKER_2 = 19
+    BEAST_II = 20
+    BEAST_I = 22
+    MOONCANCER = 23
+    BEAST_III_R = 24
+    FOREIGNER = 25
+    BEAST_III_L = 26
+    PRETENDER = 28
+    BEAST_IV = 29
+    BEAST = 33
+    OTHER = 1000
+    ALL = 1001
+    EXTRA1 = 1004
+    EXTRA2 = 1005
+
+
+class NiceSvtClassAttriType(StrEnum):
+    """Svt Class Attri Type"""
+
+    saber = "saber"
+    archer = "archer"
+    lancer = "lancer"
+    rider = "rider"
+    caster = "caster"
+    assassin = "assassin"
+    berserker = "berserker"
+    shielder = "shielder"
+    ruler = "ruler"
+    alterego = "alterego"
+    avenger = "avenger"
+    saber2 = "saber2"
+    archer2 = "archer2"
+    lancer2 = "lancer2"
+    rider2 = "rider2"
+    caster2 = "caster2"
+    assassin2 = "assassin2"
+    berserker2 = "berserker2"
+    beastIi = "beastIi"
+    beastI = "beastI"
+    mooncancer = "mooncancer"
+    beastIiiR = "beastIiiR"
+    foreigner = "foreigner"
+    beastIiiL = "beastIiiL"
+    pretender = "pretender"
+    beastIv = "beastIv"
+    beast = "beast"
+    other = "other"
+    all = "all"
+    extra1 = "extra1"
+    extra2 = "extra2"
+
+
+SVT_CLASS_ATTRI_TYPE_NAME: dict[int, NiceSvtClassAttriType] = {
+    1: NiceSvtClassAttriType.saber,
+    2: NiceSvtClassAttriType.archer,
+    3: NiceSvtClassAttriType.lancer,
+    4: NiceSvtClassAttriType.rider,
+    5: NiceSvtClassAttriType.caster,
+    6: NiceSvtClassAttriType.assassin,
+    7: NiceSvtClassAttriType.berserker,
+    8: NiceSvtClassAttriType.shielder,
+    9: NiceSvtClassAttriType.ruler,
+    10: NiceSvtClassAttriType.alterego,
+    11: NiceSvtClassAttriType.avenger,
+    13: NiceSvtClassAttriType.saber2,
+    14: NiceSvtClassAttriType.archer2,
+    15: NiceSvtClassAttriType.lancer2,
+    16: NiceSvtClassAttriType.rider2,
+    17: NiceSvtClassAttriType.caster2,
+    18: NiceSvtClassAttriType.assassin2,
+    19: NiceSvtClassAttriType.berserker2,
+    20: NiceSvtClassAttriType.beastIi,
+    22: NiceSvtClassAttriType.beastI,
+    23: NiceSvtClassAttriType.mooncancer,
+    24: NiceSvtClassAttriType.beastIiiR,
+    25: NiceSvtClassAttriType.foreigner,
+    26: NiceSvtClassAttriType.beastIiiL,
+    28: NiceSvtClassAttriType.pretender,
+    29: NiceSvtClassAttriType.beastIv,
+    33: NiceSvtClassAttriType.beast,
+    1000: NiceSvtClassAttriType.other,
+    1001: NiceSvtClassAttriType.all,
+    1004: NiceSvtClassAttriType.extra1,
+    1005: NiceSvtClassAttriType.extra2,
 }
 
 
@@ -7796,6 +7901,9 @@ class QuestAfterActionCommand(IntEnum):
     BLANK_EARTH_OBJECT_HIDE_QUICK = 1010
     BLANK_EARTH_OBJECT_DISP_QUICK = 1011
     BLANK_EARTH_OBJECT_ANIM_QUICK = 1012
+    BLANK_EARTH_INIT_FOCUS_SPOT = 1020
+    BLANK_EARTH_INIT_FOCUS_COORD = 1021
+    BLANK_EARTH_INIT_FOCUS_GIMMICK = 1022
     EVENT_EFFECT_PLAY = 1100
     CHANGE_DISP_STATE_QUEST_BOARD = 1200
     EVENT_UI_DISABLE = 1300
@@ -7881,6 +7989,9 @@ class NiceQuestAfterActionCommand(StrEnum):
     blankEarthObjectHideQuick = "blankEarthObjectHideQuick"
     blankEarthObjectDispQuick = "blankEarthObjectDispQuick"
     blankEarthObjectAnimQuick = "blankEarthObjectAnimQuick"
+    blankEarthInitFocusSpot = "blankEarthInitFocusSpot"
+    blankEarthInitFocusCoord = "blankEarthInitFocusCoord"
+    blankEarthInitFocusGimmick = "blankEarthInitFocusGimmick"
     eventEffectPlay = "eventEffectPlay"
     changeDispStateQuestBoard = "changeDispStateQuestBoard"
     eventUiDisable = "eventUiDisable"
@@ -7964,6 +8075,9 @@ QUEST_AFTER_ACTION_COMMAND_NAME: dict[int, NiceQuestAfterActionCommand] = {
     1010: NiceQuestAfterActionCommand.blankEarthObjectHideQuick,
     1011: NiceQuestAfterActionCommand.blankEarthObjectDispQuick,
     1012: NiceQuestAfterActionCommand.blankEarthObjectAnimQuick,
+    1020: NiceQuestAfterActionCommand.blankEarthInitFocusSpot,
+    1021: NiceQuestAfterActionCommand.blankEarthInitFocusCoord,
+    1022: NiceQuestAfterActionCommand.blankEarthInitFocusGimmick,
     1100: NiceQuestAfterActionCommand.eventEffectPlay,
     1200: NiceQuestAfterActionCommand.changeDispStateQuestBoard,
     1300: NiceQuestAfterActionCommand.eventUiDisable,
