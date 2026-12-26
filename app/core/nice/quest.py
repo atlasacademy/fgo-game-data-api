@@ -6,6 +6,7 @@ from typing import Any, Optional, Union, cast
 
 from fastapi import HTTPException
 from fastapi_cache.decorator import cache
+from loguru import logger
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from ...config import Settings
@@ -51,6 +52,7 @@ from ...schemas.nice import (
     NiceQuestHint,
     NiceQuestMessage,
     NiceQuestPhase,
+    NiceQuestPhaseOverwriteLimitCount,
     NiceQuestPhasePresent,
     NiceQuestPhaseRestriction,
     NiceQuestPhaseRestrictionScript,
@@ -73,6 +75,7 @@ from ...schemas.raw import (
     MstQuestGroup,
     MstQuestHint,
     MstQuestMessage,
+    MstQuestPhase,
     MstQuestPhasePresent,
     MstQuestRelease,
     MstQuestReleaseOverwrite,
@@ -433,6 +436,40 @@ class DBQuestPhase:
     nice: NiceQuestPhase
 
 
+def _get_overwrite_svt_limit_counts(
+    quest_phase: MstQuestPhase,
+) -> list[NiceQuestPhaseOverwriteLimitCount] | None:
+    svt_ids: list[int] | None = quest_phase.script.get("overwriteLimitCountSvtIds")
+    limit_counts: list[int] | None = quest_phase.script.get("overwriteLimitCounts")
+    icon_ids: list[int] | None = quest_phase.script.get("overwriteLimitCountIconIds")
+    if svt_ids is None or limit_counts is None:
+        return None
+
+    icons = [] if icon_ids is None else icon_ids
+    if len(svt_ids) != len(limit_counts) or (
+        icon_ids is not None and len(icons) != len(svt_ids)
+    ):
+        logger.warning(
+            "Mismatched overwriteSvtLimitCounts arrays in quest {}/{}: {} IDs, {} counts, {} icons",
+            quest_phase.questId,
+            quest_phase.phase,
+            len(svt_ids),
+            len(limit_counts),
+            len(icons),
+        )
+
+    return [
+        NiceQuestPhaseOverwriteLimitCount(
+            svtId=svt_id,
+            limitCount=limit_count,
+            iconId=icons[index] if index < len(icons) else None,
+        )
+        for index, (svt_id, limit_count) in enumerate(
+            zip(svt_ids, limit_counts, strict=False)
+        )
+    ]
+
+
 @cache()
 async def get_nice_quest_phase_no_rayshift(
     conn: AsyncConnection,
@@ -491,6 +528,14 @@ async def get_nice_quest_phase_no_rayshift(
             base_url=settings.asset_url,
             region=region,
             item_id=movie_name.removesuffix(".usm"),
+        )
+
+    overwrite_svt_limit_counts = _get_overwrite_svt_limit_counts(
+        raw_quest.mstQuestPhase
+    )
+    if overwrite_svt_limit_counts is not None:
+        raw_quest.mstQuestPhase.script["overwriteSvtLimitCounts"] = (
+            overwrite_svt_limit_counts
         )
 
     restrictions = {
