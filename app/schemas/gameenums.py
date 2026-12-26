@@ -300,6 +300,8 @@ class FuncType(IntEnum):
     SET_BATTLE_MISSION_VALUE_AS_MAX = 168
     ADD_STATE_USER_EQUIP_SKILL_AVAILABLE = 169
     ADD_STATE_SHORT_USER_EQUIP_SKILL_AVAILABLE = 170
+    SET_NP = 171
+    SET_NPTURN = 172
 
 
 class NiceFuncType(StrEnum):
@@ -438,6 +440,8 @@ class NiceFuncType(StrEnum):
     setBattleMissionValueAsMax = "setBattleMissionValueAsMax"
     addStateUserEquipSkillAvailable = "addStateUserEquipSkillAvailable"
     addStateShortUserEquipSkillAvailable = "addStateShortUserEquipSkillAvailable"
+    setNp = "setNp"
+    setNpturn = "setNpturn"
 
 
 FUNC_TYPE_NAME: dict[int, NiceFuncType] = {
@@ -574,6 +578,8 @@ FUNC_TYPE_NAME: dict[int, NiceFuncType] = {
     168: NiceFuncType.setBattleMissionValueAsMax,
     169: NiceFuncType.addStateUserEquipSkillAvailable,
     170: NiceFuncType.addStateShortUserEquipSkillAvailable,
+    171: NiceFuncType.setNp,
+    172: NiceFuncType.setNpturn,
 }
 
 
@@ -952,6 +958,8 @@ class BuffType(IntEnum):
     ADD_MAX_BATTLE_POINT = 249
     SUB_MAX_BATTLE_POINT = 250
     SELFTURNPROGRESS_FUNCTION = 251
+    BUFFTYPE_252 = 252
+    ENEMY_TURN_END_FUNCTION = 253
     TO_FIELD_CHANGE_FIELD = 10001
     TO_FIELD_AVOID_BUFF = 10002
     TO_FIELD_SUB_INDIVIDUALITY_FIELD = 10003
@@ -1192,6 +1200,8 @@ class NiceBuffType(StrEnum):
     addMaxBattlePoint = "addMaxBattlePoint"
     subMaxBattlePoint = "subMaxBattlePoint"
     selfturnprogressFunction = "selfturnprogressFunction"
+    bufftype252 = "bufftype252"
+    enemyTurnEndFunction = "enemyTurnEndFunction"
     toFieldChangeField = "toFieldChangeField"
     toFieldAvoidBuff = "toFieldAvoidBuff"
     toFieldSubIndividualityField = "toFieldSubIndividualityField"
@@ -1433,6 +1443,8 @@ BUFF_TYPE_NAME: dict[int, NiceBuffType] = {
     249: NiceBuffType.addMaxBattlePoint,
     250: NiceBuffType.subMaxBattlePoint,
     251: NiceBuffType.selfturnprogressFunction,
+    252: NiceBuffType.bufftype252,
+    253: NiceBuffType.enemyTurnEndFunction,
     10001: NiceBuffType.toFieldChangeField,
     10002: NiceBuffType.toFieldAvoidBuff,
     10003: NiceBuffType.toFieldSubIndividualityField,
@@ -1622,6 +1634,8 @@ class BuffAction(IntEnum):
     LIMIT_MIN_NP = 173
     MAX_BATTLE_POINT = 174
     FUNCTION_SELFTURNPROGRESS = 175
+    BUFFTYPE_252 = 176
+    FUNCTION_ENEMY_TURN_END = 177
 
 
 class NiceBuffAction(StrEnum):
@@ -1803,6 +1817,8 @@ class NiceBuffAction(StrEnum):
     limitMinNp = "limitMinNp"
     maxBattlePoint = "maxBattlePoint"
     functionSelfturnprogress = "functionSelfturnprogress"
+    bufftype252 = "bufftype252"
+    functionEnemyTurnEnd = "functionEnemyTurnEnd"
 
 
 BUFF_ACTION_NAME: dict[int, NiceBuffAction] = {
@@ -1982,6 +1998,8 @@ BUFF_ACTION_NAME: dict[int, NiceBuffAction] = {
     173: NiceBuffAction.limitMinNp,
     174: NiceBuffAction.maxBattlePoint,
     175: NiceBuffAction.functionSelfturnprogress,
+    176: NiceBuffAction.bufftype252,
+    177: NiceBuffAction.functionEnemyTurnEnd,
 }
 
 
@@ -2298,6 +2316,11 @@ class DataValsType(IntEnum):
     TypeIndividualityEachFunc = 285
     NotRemoveOnShift = 286
     ExecuteForEachTargetFuncExecution = 287
+    TriggeredTargetNpRange = 288
+    TriggeredStarRange = 289
+    CheckSelectedNpRange = 290
+    TriggeredTargetNpTurnRange = 291
+    CheckSelectedNpTurnRange = 292
 
 
 class ClassRelationOverwriteType(IntEnum):
@@ -6935,6 +6958,7 @@ class GachaFlag(IntEnum):
     PC_MESSAGE = 2
     BONUS_SELECT = 8
     DISPLAY_FEATURED_SVT = 16
+    FLAG_6 = 64
 
 
 class NiceGachaFlag(StrEnum):
@@ -6943,12 +6967,14 @@ class NiceGachaFlag(StrEnum):
     pcMessage = "pcMessage"
     bonusSelect = "bonusSelect"
     displayFeaturedSvt = "displayFeaturedSvt"
+    flag6 = "flag6"
 
 
 GACHA_FLAG_NAME: dict[int, NiceGachaFlag] = {
     2: NiceGachaFlag.pcMessage,
     8: NiceGachaFlag.bonusSelect,
     16: NiceGachaFlag.displayFeaturedSvt,
+    64: NiceGachaFlag.flag6,
 }
 
 
@@ -7709,6 +7735,7 @@ class BattleBranchSkillCondBranchType(IntEnum):
     None_ = 0
     IsSelfTarget = 1
     Individuality = 2
+    CondType3 = 3
 
 
 class NiceBattleBranchSkillCondBranchType(StrEnum):
@@ -7717,6 +7744,7 @@ class NiceBattleBranchSkillCondBranchType(StrEnum):
     none = "none"
     isSelfTarget = "isSelfTarget"
     individuality = "individuality"
+    condType3 = "condType3"
 
 
 BATTLE_BRANCH_SKILL_COND_BRANCH_TYPE_NAME: dict[
@@ -7725,6 +7753,7 @@ BATTLE_BRANCH_SKILL_COND_BRANCH_TYPE_NAME: dict[
     0: NiceBattleBranchSkillCondBranchType.none,
     1: NiceBattleBranchSkillCondBranchType.isSelfTarget,
     2: NiceBattleBranchSkillCondBranchType.individuality,
+    3: NiceBattleBranchSkillCondBranchType.condType3,
 }
 
 

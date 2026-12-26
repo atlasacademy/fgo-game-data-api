@@ -753,6 +753,11 @@ class BaseVals(BaseModel):
     TypeIndividualityEachFunc: list[list[int]] | None = None
     NotRemoveOnShift: int | None = None
     ExecuteForEachTargetFuncExecution: int | None = None
+    TriggeredTargetNpRange: str | None = None
+    TriggeredStarRange: str | None = None
+    CheckSelectedNpRange: str | None = None
+    TriggeredTargetNpTurnRange: str | None = None
+    CheckSelectedNpTurnRange: str | None = None
 
     # These are not DataVals but guesses from SkillLvEntity and EventDropUpValInfo
     Individuality: Optional[int] = None

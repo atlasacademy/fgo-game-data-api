@@ -108,6 +108,11 @@ STRING_DATAVALS = {
     "DisplayNoEffectCauses",
     "SubstitutePopupText",
     "ResistPopupText",
+    "TriggeredTargetNpRange",
+    "TriggeredStarRange",
+    "CheckSelectedNpRange",
+    "TriggeredTargetNpTurnRange",
+    "CheckSelectedNpTurnRange",
 }
 STRING_LIST_DATAVALS = {"ApplyValueUp", "CheckOverChargeStageRange"}
 

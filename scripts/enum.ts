@@ -183,6 +183,8 @@ export enum NiceFuncType {
     SET_BATTLE_MISSION_VALUE_AS_MAX = "setBattleMissionValueAsMax",
     ADD_STATE_USER_EQUIP_SKILL_AVAILABLE = "addStateUserEquipSkillAvailable",
     ADD_STATE_SHORT_USER_EQUIP_SKILL_AVAILABLE = "addStateShortUserEquipSkillAvailable",
+    SET_NP = "setNp",
+    SET_NPTURN = "setNpturn",
 }
 
 export enum NiceFuncTargetType {
@@ -464,6 +466,8 @@ export enum NiceBuffType {
     ADD_MAX_BATTLE_POINT = "addMaxBattlePoint",
     SUB_MAX_BATTLE_POINT = "subMaxBattlePoint",
     SELFTURNPROGRESS_FUNCTION = "selfturnprogressFunction",
+    BUFFTYPE_252 = "bufftype252",
+    ENEMY_TURN_END_FUNCTION = "enemyTurnEndFunction",
     TO_FIELD_CHANGE_FIELD = "toFieldChangeField",
     TO_FIELD_AVOID_BUFF = "toFieldAvoidBuff",
     TO_FIELD_SUB_INDIVIDUALITY_FIELD = "toFieldSubIndividualityField",
@@ -652,6 +656,8 @@ export enum NiceBuffAction {
     LIMIT_MIN_NP = "limitMinNp",
     MAX_BATTLE_POINT = "maxBattlePoint",
     FUNCTION_SELFTURNPROGRESS = "functionSelfturnprogress",
+    BUFFTYPE_252 = "bufftype252",
+    FUNCTION_ENEMY_TURN_END = "functionEnemyTurnEnd",
 }
 
 export enum NiceBuffLimit {
@@ -950,6 +956,11 @@ export enum NiceDataValsType {
     TypeIndividualityEachFunc = "typeIndividualityEachFunc",
     NotRemoveOnShift = "notRemoveOnShift",
     ExecuteForEachTargetFuncExecution = "executeForEachTargetFuncExecution",
+    TriggeredTargetNpRange = "triggeredTargetNpRange",
+    TriggeredStarRange = "triggeredStarRange",
+    CheckSelectedNpRange = "checkSelectedNpRange",
+    TriggeredTargetNpTurnRange = "triggeredTargetNpTurnRange",
+    CheckSelectedNpTurnRange = "checkSelectedNpTurnRange",
 }
 
 export enum NiceClassRelationOverwriteType {
@@ -2439,6 +2450,7 @@ export enum NiceGachaFlag {
     PC_MESSAGE = "pcMessage",
     BONUS_SELECT = "bonusSelect",
     DISPLAY_FEATURED_SVT = "displayFeaturedSvt",
+    FLAG_6 = "flag6",
 }
 
 export enum NiceEventSvtType {
@@ -2674,6 +2686,7 @@ export enum NiceBattleBranchSkillCondBranchType {
     None_ = "none",
     IsSelfTarget = "isSelfTarget",
     Individuality = "individuality",
+    CondType3 = "condType3",
 }
 
 export enum NiceFuncTriggerActorTargetFlag {
