@@ -34,6 +34,12 @@ RAW_NAME_OVERRIDE = {
 }
 
 
+# Some master scripts refer to runtime enum values by a different name.
+RAW_NAME_ALIASES = {
+    "BattleBranchSkillCondBranchType": {"None_": "None", "CondType3": "CondType_3"},
+}
+
+
 RAW_EXTRA_ITEMS = {
     "CardType": {104: "EXTRA2", 21: "WEAKALT1", 22: "WEAKALT2", 60: "BUSTERALT1"}
 }
@@ -60,6 +66,10 @@ def out_intenum(input_dict: dict[int, str], className: str) -> list[str]:
     intenum_lines = [f"class {className}(IntEnum):\n"]
     for enumint, enumstr in input_dict.items():
         intenum_lines.append(f"    {enumstr} = {enumint}\n")
+    aliases = RAW_NAME_ALIASES.get(className, {})
+    for enumstr in input_dict.values():
+        if alias := aliases.get(enumstr):
+            intenum_lines.append(f"{className}.{enumstr}._add_alias_({alias!r})\n")
     return intenum_lines
 
 

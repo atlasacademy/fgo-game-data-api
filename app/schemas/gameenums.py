@@ -7738,6 +7738,10 @@ class BattleBranchSkillCondBranchType(IntEnum):
     CondType3 = 3
 
 
+BattleBranchSkillCondBranchType.None_._add_alias_("None")
+BattleBranchSkillCondBranchType.CondType3._add_alias_("CondType_3")
+
+
 class NiceBattleBranchSkillCondBranchType(StrEnum):
     """Battle Branch Skill Cond Branch Type"""
 
