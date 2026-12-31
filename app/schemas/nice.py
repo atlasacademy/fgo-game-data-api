@@ -898,6 +898,7 @@ class NiceSkillScript(BaseModel):
     tdChangeByBattlePoint: list[TdChangeByBattlePoint] | None = None
     selectTreasureDeviceInfo: list[SelectTreasureDeviceInfo] | None = None
     condBranchSkillInfo: list[CondBranchSkillInfo] | None = None
+    skillScript_2: int | None = None
 
 
 class NiceSkillAdd(BaseModelORJson):

@@ -254,6 +254,11 @@ async def get_nice_skill_with_svt(
             for info in skillEntity.mstSkill.script["condBranchSkillInfo"]
         ]
 
+    if "skillScript_2" in skillEntity.mstSkill.script:
+        nice_skill["script"]["skillScript_2"] = skillEntity.mstSkill.script[
+            "skillScript_2"
+        ]
+
     if "IgnoreValueUp" in skillEntity.mstSkill.script:
         nice_skill["script"]["IgnoreValueUp"] = [
             skillEntity.mstSkill.script["IgnoreValueUp"] == 1

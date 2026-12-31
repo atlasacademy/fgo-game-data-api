@@ -567,6 +567,11 @@ class TestServantSpecial:
         nice_skill = await client.get("/nice/NA/skill/962219")
         assert nice_skill.json()["aiIds"]["field"] == [94031791]
 
+    async def test_skill_script_2(self, client: AsyncClient) -> None:
+        response = await client.get("/nice/JP/skill/2746650")
+        assert response.status_code == 200
+        assert response.json()["script"]["skillScript_2"] == 1
+
     async def test_overwrite_script(self, client: AsyncClient) -> None:
         summer_okita = await client.get("/nice/JP/servant/267?lang=en")
         ascensionAdd = summer_okita.json()["ascensionAdd"]
