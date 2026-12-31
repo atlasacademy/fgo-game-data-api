@@ -871,7 +871,7 @@ class SelectTreasureDeviceInfo(BaseModel):
 
 class CondBranchSkillInfo(BaseModel):
     condType: NiceBattleBranchSkillCondBranchType
-    condValue: list[int]
+    condValue: list[int] | None = None
     skillId: int
     detailText: str | None = None
     iconBuffId: int | None = None
