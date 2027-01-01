@@ -6,8 +6,6 @@ from typing import Callable
 
 import httpx
 import loguru
-from gunicorn import glogging
-from gunicorn.config import Config
 from loguru import logger
 from pydantic import HttpUrl
 from uvicorn.logging import TRACE_LOG_LEVEL
@@ -79,8 +77,13 @@ def init_logging(error_webhooks: list[HttpUrl]) -> None:
         uvicorn_access_logger.handlers = []
 
 
-class GunicornLogger(glogging.Logger):
-    def setup(self, cfg: Config) -> None:
-        super().setup(cfg)
-        self.error_log.handlers = [InterceptHandler()]
-        self.access_log.handlers = [InterceptHandler()]
+# Gunicorn imports fcntl, which is unavailable when running Uvicorn on Windows.
+if sys.platform != "win32":
+    from gunicorn import glogging
+    from gunicorn.config import Config
+
+    class GunicornLogger(glogging.Logger):
+        def setup(self, cfg: Config) -> None:
+            super().setup(cfg)
+            self.error_log.handlers = [InterceptHandler()]
+            self.access_log.handlers = [InterceptHandler()]

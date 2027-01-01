@@ -414,12 +414,6 @@ def load_script_list(
                 )
 
     with engine.begin() as conn:
-        stmt = text("select extname from pg_extension;")
-        rows = conn.execute(stmt).fetchall()
-        if "pgroonga" not in (row.extname for row in rows):
-            conn.execute(text("create extension pgroonga;"))
-
-    with engine.begin() as conn:
         insert_db(conn, ScriptFileList, db_data)
 
 
@@ -560,6 +554,11 @@ def update_db(region_path: dict[Region, DirectoryPath]) -> None:  # pragma: no c
         logger.info(f"Updating {region} tables …")
         master_folder = repo_folder / "master"
         engine = engines[region]
+
+        # mstSvtComment already needs PGroonga before the script list is loaded.
+        if not settings.skip_script_fulltext:
+            with engine.begin() as conn:
+                conn.execute(text("CREATE EXTENSION IF NOT EXISTS pgroonga"))
 
         with engine.begin() as conn:
             logger.info("Updating parsed skill and td …")
