@@ -1122,6 +1122,9 @@ class Trait(StrEnum):
     braveChain = "braveChain"
     chainError = "chainError"
     classBeastDraco = "classBeastDraco"
+    buffCanUseNpAtZero = "buffCanUseNpAtZero"
+    buffNpGainBlockUntilNp = "buffNpGainBlockUntilNp"
+    convertScoreStartingNpToNpDamage = "convertScoreStartingNpToNpDamage"
 
 
 TRAIT_NAME: dict[int, Trait] = {
@@ -1470,6 +1473,9 @@ TRAIT_NAME: dict[int, Trait] = {
     4109: Trait.chainError,
     5000: Trait.canBeInBattle,  # can be NPC, enemy or playable servant i.e. not CE
     5010: Trait.notBasedOnServant,
+    10061: Trait.buffCanUseNpAtZero,
+    10067: Trait.buffNpGainBlockUntilNp,
+    10068: Trait.convertScoreStartingNpToNpDamage,
     94000015: Trait.eventSaberWars,
     94000037: Trait.eventRashomon,
     94000045: Trait.eventOnigashima,

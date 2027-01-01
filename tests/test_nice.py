@@ -572,6 +572,54 @@ class TestServantSpecial:
         assert response.status_code == 200
         assert response.json()["script"]["skillScript_2"] == 1
 
+    async def test_touko_np_change(self, client: AsyncClient) -> None:
+        response = await client.get("/nice/JP/servant/490")
+        assert response.status_code == 200
+        servant = response.json()
+        skills = {s["id"]: s for s in servant["skills"]}
+        script = skills[2746650]["script"]
+        assert script["skillScript_2"] == 1
+        assert [
+            (b["condType"], b.get("condValue"), b["skillId"])
+            for b in script["condBranchSkillInfo"]
+        ] == [
+            ("condType3", [1], 2746675),
+            ("condType3", [0], 2746700),
+            ("none", None, 2746725),
+        ]
+        assert {np["id"] for np in servant["noblePhantasms"]} == {
+            506201,
+            506298,
+            506299,
+        }
+        assert any(
+            t["id"] == 10068 and t["name"] == "convertScoreStartingNpToNpDamage"
+            for t in servant["traits"]
+        )
+        effects = skills[2748650]["functions"]
+        assert any(
+            f["funcType"] == "setNp" and f["svals"][0]["Value"] == 0 for f in effects
+        )
+        assert any(
+            f["svals"][0].get("TriggeredTargetNpRange") == "20<=" for f in effects
+        )
+
+    @pytest.mark.parametrize("skill_id", [5128000, 5138000])
+    async def test_touko_score_conversion(
+        self, client: AsyncClient, skill_id: int
+    ) -> None:
+        response = await client.get(f"/nice/JP/skill/{skill_id}")
+        assert response.status_code == 200
+        effects = {
+            trait.get("negative", False): func
+            for func in response.json()["functions"]
+            for trait in func["functvals"]
+            if trait["id"] == 10068
+        }
+        assert effects[True]["funcType"] == "gainNp"
+        assert effects[False]["buffs"][0]["type"] == "upNpdamage"
+        assert effects[False]["svals"][0]["Count"] == 1
+
     async def test_overwrite_script(self, client: AsyncClient) -> None:
         summer_okita = await client.get("/nice/JP/servant/267?lang=en")
         ascensionAdd = summer_okita.json()["ascensionAdd"]

@@ -148,6 +148,7 @@ test_cases_dict: dict[str, tuple[str, set[int]]] = {
     ),
     "skill_search_svals_contain": ("JP/skill/search?svalsContain=964096", {706350}),
     "skill_search_trigger": ("JP/skill/search?triggerSkillId=961313", {450450, 450550}),
+    "skill_search_enemy_turn_end": ("JP/skill/search?triggerSkillId=970978", {2748650}),
     "np_search_minNp_strength": (
         "NA/NP/search?minNpNpGain=220&strengthStatus=2",
         {601002},
