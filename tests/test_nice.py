@@ -470,9 +470,14 @@ class TestServantSpecial:
         assert voice_lines
         assert all(voice_line["subtitle"] for voice_line in voice_lines)
         # A subtitle belongs to a voice line or to the orphan list, never to both
-        voice_line_texts = {voice_line["subtitle"] for voice_line in voice_lines}
-        assert not voice_line_texts & {
-            subtitle["serif"] for subtitle in profile["subtitles"]
+        voice_line_ids = {
+            f"{voice_group['svtId']}_{voice_line['id'][0]}"
+            for voice_group in profile["voices"]
+            for voice_line in voice_group["voiceLines"]
+            if voice_line["id"]
+        }
+        assert not voice_line_ids & {
+            subtitle["id"] for subtitle in profile["subtitles"]
         }
 
     async def test_subtitles_empty_without_subtitle_data(

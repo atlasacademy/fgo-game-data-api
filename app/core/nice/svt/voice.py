@@ -285,7 +285,11 @@ def iter_orphan_subtitles(
     mstVoices = {voice.id: voice for voice in voice_data.mstVoice}
 
     for subtitle in voice_data.mstSubtitle:
-        if subtitle.id in voice_line_ids or "_" not in subtitle.id:
+        if subtitle.id in voice_line_ids:
+            continue
+
+        _, _, voice_id = subtitle.id.partition("_")
+        if not voice_id:
             continue
 
         svt_id = subtitle.get_svtId()
@@ -302,7 +306,7 @@ def iter_orphan_subtitles(
             subtitle=subtitle,
             svt_id=svt_id,
             voice_type=mstVoice.svtVoiceType if mstVoice else SvtVoiceType.BATTLE,
-            voice_id=subtitle.id.split("_", 1)[1],
+            voice_id=voice_id,
         )
 
 
@@ -333,13 +337,16 @@ def get_nice_subtitles(
     voice_data: RequiredVoiceData, audio_urls: Mapping[str, str]
 ) -> list[NiceVoiceSubtitle]:
     """Nice models for the subtitles that no voice line covers."""
-    return [
-        NiceVoiceSubtitle(
+    subtitles: list[NiceVoiceSubtitle] = []
+    for orphan in iter_orphan_subtitles(voice_data):
+        subtitle = NiceVoiceSubtitle(
             id=orphan.subtitle.id,
             serif=orphan.subtitle.serif,
-            audioAsset=pick_audio_asset(
-                orphan.svt_id, orphan.voice_type, orphan.voice_id, audio_urls
-            ),
         )
-        for orphan in iter_orphan_subtitles(voice_data)
-    ]
+        audio_asset = pick_audio_asset(
+            orphan.svt_id, orphan.voice_type, orphan.voice_id, audio_urls
+        )
+        if audio_asset is not None:
+            subtitle.audioAsset = audio_asset
+        subtitles.append(subtitle)
+    return subtitles

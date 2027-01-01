@@ -1200,7 +1200,7 @@ async def get_event_entity(conn: AsyncConnection, event_id: int) -> EventEntity:
 
     mstSvtVoice = await svt.get_mstSvtVoice(conn, voice_ids)
     mstSubtitle = await svt.get_mstSubtitle(conn, voice_ids)
-    mstVoice = await get_voice_from_svtVoice(conn, mstSvtVoice, mstSubtitle)
+    mstVoice = await get_voice_from_svtVoice(conn, mstSvtVoice)
     mstSvtGroup = await get_voice_group_from_svtVoice(conn, mstSvtVoice)
     mstVoicePlayCond = await svt.get_mstVoicePlayCond(conn, voice_ids)
     mstSvtExtra = await fetch.get_all_multiple(conn, MstSvtExtra, voice_ids)

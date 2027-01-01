@@ -343,7 +343,7 @@ def test_nice_subtitles_skips_empty_scripts() -> None:
 def test_nice_subtitles_skips_malformed_ids() -> None:
     voice_data = VoiceData(
         mstSubtitle=make_subtitles(
-            "PLAINDEMO_99100001", "9944030", "9944030_0_B010", "_0_B020"
+            "PLAINDEMO_99100001", "9944030", "9944030_", "9944030_0_B010", "_0_B020"
         )
     )
 
@@ -494,6 +494,7 @@ def test_subtitle_audio_candidates_skips_matched_subtitles() -> None:
     assert get_subtitle_audio_candidates(voice_data) == []
 
 
+@pytest.mark.asyncio
 async def test_get_audio_urls_without_names_makes_no_query() -> None:
     """Nothing to verify, no round trip: the connection is never touched."""
 
@@ -526,6 +527,7 @@ class CountingConnection:
         return iter(self.rows)
 
 
+@pytest.mark.asyncio
 async def test_subtitle_audio_urls_asks_the_manifest_once() -> None:
     """One lookup answers the whole svt: there is no second query to make."""
     voice_data = VoiceData(
@@ -543,6 +545,7 @@ async def test_subtitle_audio_urls_asks_the_manifest_once() -> None:
     assert conn.queries == 1
 
 
+@pytest.mark.asyncio
 async def test_subtitle_audio_urls_empty_manifest_means_no_audio() -> None:
     """No rows means the audio is gone, and it costs the one lookup to find out."""
     voice_data = VoiceData(mstSubtitle=make_subtitles("100100_11_B050"))
@@ -555,6 +558,7 @@ async def test_subtitle_audio_urls_empty_manifest_means_no_audio() -> None:
     assert get_nice_subtitles(voice_data, audio_urls)[0].audioAsset is None
 
 
+@pytest.mark.asyncio
 async def test_subtitle_audio_urls_skips_the_db_without_orphans() -> None:
     voice_data = VoiceData(
         mstSvtVoice=[make_svt_voice(100100, "0_B010")],

@@ -837,7 +837,7 @@ def get_base_voice_id(info_id: str) -> str:
     # Some voice lines have the first info id ending with xxx1 or xxx2 and we want xxx0
     splitted = info_id.split("_")  # TW has lines with odd ids: 御主任務 2021年4月 2
     if len(splitted) >= 2:
-        return splitted[1][:-1] + "0"
+        return splitted[1][:-1] + "0" if splitted[1] else ""
     return info_id
 
 
