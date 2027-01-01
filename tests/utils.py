@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Any
 
-import orjson
+import meteorjson
 
 parent_folder = Path(__file__).parent
 test_gamedata = parent_folder / "test_data_gamedata"
@@ -10,7 +10,7 @@ test_gamedata = parent_folder / "test_data_gamedata"
 def get_response_data(folder: str, file_name: str) -> Any:
     """Return test data given folder and file name"""
     with open(parent_folder / folder / f"{file_name}.json", "rb") as fp:
-        return orjson.loads(fp.read())
+        return meteorjson.loads(fp.read())
 
 
 def get_text_data(folder: str, file_name: str) -> str:

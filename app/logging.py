@@ -7,6 +7,7 @@ from typing import Callable
 import httpx
 import loguru
 from gunicorn import glogging
+from gunicorn.config import Config
 from loguru import logger
 from pydantic import HttpUrl
 from uvicorn.logging import TRACE_LOG_LEVEL
@@ -79,7 +80,7 @@ def init_logging(error_webhooks: list[HttpUrl]) -> None:
 
 
 class GunicornLogger(glogging.Logger):
-    def __init__(self, cfg):
-        super().__init__(cfg)
-        logging.getLogger("gunicorn.error").handlers = [InterceptHandler()]
-        logging.getLogger("gunicorn.access").handlers = [InterceptHandler()]
+    def setup(self, cfg: Config) -> None:
+        super().setup(cfg)
+        self.error_log.handlers = [InterceptHandler()]
+        self.access_log.handlers = [InterceptHandler()]

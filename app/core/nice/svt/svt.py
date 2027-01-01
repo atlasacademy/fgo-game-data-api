@@ -1,6 +1,6 @@
 from typing import Any, Optional
 
-import orjson
+import meteorjson
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncConnection
 
@@ -340,7 +340,7 @@ async def get_nice_servant(
     if "SkillRankUp" in raw_svt.mstSvt.script:
         nice_svt_script["SkillRankUp"] = {
             rank_up_script[0]: rank_up_script[1:]
-            for rank_up_script in orjson.loads(raw_svt.mstSvt.script["SkillRankUp"])
+            for rank_up_script in meteorjson.loads(raw_svt.mstSvt.script["SkillRankUp"])
         }
     if "svtBuffTurnExtend" in raw_svt.mstSvt.script:
         nice_svt_script["svtBuffTurnExtend"] = (
@@ -362,8 +362,8 @@ async def get_nice_servant(
 
     if raw_svt.mstSvtAdd and "overwriteClassImageId" in raw_svt.mstSvtAdd.script:
         nice_svt_script["overwriteClassImageId"] = []
+        overwrite_info: list[int]
         for overwrite_info in raw_svt.mstSvtAdd.script["overwriteClassImageId"]:
-            overwrite_info: list[int]
             if not overwrite_info:
                 continue
             image_id = overwrite_info[0]

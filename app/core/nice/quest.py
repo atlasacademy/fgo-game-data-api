@@ -6,6 +6,7 @@ from typing import Any, Optional, Union, cast
 
 from fastapi import HTTPException
 from fastapi_cache.decorator import cache
+from loguru import logger
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from ...config import Settings
@@ -51,8 +52,10 @@ from ...schemas.nice import (
     NiceQuestHint,
     NiceQuestMessage,
     NiceQuestPhase,
+    NiceQuestPhaseOverwriteLimitCount,
     NiceQuestPhasePresent,
     NiceQuestPhaseRestriction,
+    NiceQuestPhaseRestrictionScript,
     NiceQuestPhaseScript,
     NiceQuestRelease,
     NiceQuestReleaseOverwrite,
@@ -68,9 +71,11 @@ from ...schemas.raw import (
     MstBgm,
     MstBlankEarthSpot,
     MstClosedMessage,
+    MstCommonRelease,
     MstQuestGroup,
     MstQuestHint,
     MstQuestMessage,
+    MstQuestPhase,
     MstQuestPhasePresent,
     MstQuestRelease,
     MstQuestReleaseOverwrite,
@@ -88,6 +93,7 @@ from ..rayshift import get_quest_enemy_hash
 from ..utils import fmt_url, get_flags, get_nice_trait, get_traits_list, get_translation
 from .base_script import get_nice_script_link
 from .bgm import get_nice_bgm
+from .common_release import get_nice_common_release
 from .enemy import QuestEnemies, get_nice_drop, get_quest_enemies, get_war_board_enemies
 from .follower import get_nice_support_servants
 from .gift import GiftData, get_gift_map, get_nice_gifts
@@ -159,8 +165,29 @@ def get_nice_quest_hints(hint: MstQuestHint) -> NiceQuestHint:
     )
 
 
+def get_nice_quest_restriction_script(
+    quest_restriction: MstQuestRestriction,
+    common_releases: list[MstCommonRelease],
+) -> NiceQuestPhaseRestrictionScript:
+    raw_script = quest_restriction.script or {}
+
+    return NiceQuestPhaseRestrictionScript(
+        releaseConditions=(
+            [
+                get_nice_common_release(release)
+                for release in common_releases
+                if release.id == raw_script["commonReleaseId"]
+            ]
+            if "commonReleaseId" in raw_script
+            else None
+        )
+    )
+
+
 def get_nice_quest_restriction(
-    quest_restriction: MstQuestRestriction, restriction: MstRestriction
+    quest_restriction: MstQuestRestriction,
+    restriction: MstRestriction,
+    common_releases: list[MstCommonRelease],
 ) -> NiceQuestPhaseRestriction:
     return NiceQuestPhaseRestriction(
         restriction=NiceRestriction(
@@ -176,6 +203,7 @@ def get_nice_quest_restriction(
         dialogMessage=quest_restriction.dialogMessage,
         noticeMessage=quest_restriction.noticeMessage,
         title=quest_restriction.title,
+        script=get_nice_quest_restriction_script(quest_restriction, common_releases),
     )
 
 
@@ -408,6 +436,40 @@ class DBQuestPhase:
     nice: NiceQuestPhase
 
 
+def _get_overwrite_svt_limit_counts(
+    quest_phase: MstQuestPhase,
+) -> list[NiceQuestPhaseOverwriteLimitCount] | None:
+    svt_ids: list[int] | None = quest_phase.script.get("overwriteLimitCountSvtIds")
+    limit_counts: list[int] | None = quest_phase.script.get("overwriteLimitCounts")
+    icon_ids: list[int] | None = quest_phase.script.get("overwriteLimitCountIconIds")
+    if svt_ids is None or limit_counts is None:
+        return None
+
+    icons = [] if icon_ids is None else icon_ids
+    if len(svt_ids) != len(limit_counts) or (
+        icon_ids is not None and len(icons) != len(svt_ids)
+    ):
+        logger.warning(
+            "Mismatched overwriteSvtLimitCounts arrays in quest {}/{}: {} IDs, {} counts, {} icons",
+            quest_phase.questId,
+            quest_phase.phase,
+            len(svt_ids),
+            len(limit_counts),
+            len(icons),
+        )
+
+    return [
+        NiceQuestPhaseOverwriteLimitCount(
+            svtId=svt_id,
+            limitCount=limit_count,
+            iconId=icons[index] if index < len(icons) else None,
+        )
+        for index, (svt_id, limit_count) in enumerate(
+            zip(svt_ids, limit_counts, strict=False)
+        )
+    ]
+
+
 @cache()
 async def get_nice_quest_phase_no_rayshift(
     conn: AsyncConnection,
@@ -468,6 +530,14 @@ async def get_nice_quest_phase_no_rayshift(
             item_id=movie_name.removesuffix(".usm"),
         )
 
+    overwrite_svt_limit_counts = _get_overwrite_svt_limit_counts(
+        raw_quest.mstQuestPhase
+    )
+    if overwrite_svt_limit_counts is not None:
+        raw_quest.mstQuestPhase.script["overwriteSvtLimitCounts"] = (
+            overwrite_svt_limit_counts
+        )
+
     restrictions = {
         restriction.id: restriction for restriction in raw_quest.mstRestriction
     }
@@ -515,7 +585,9 @@ async def get_nice_quest_phase_no_rayshift(
         ],
         "restrictions": [
             get_nice_quest_restriction(
-                quest_restriction, restrictions[quest_restriction.restrictionId]
+                quest_restriction,
+                restrictions[quest_restriction.restrictionId],
+                raw_quest.mstCommonRelease,
             )
             for quest_restriction in raw_quest.mstQuestRestriction
         ],
@@ -699,6 +771,11 @@ async def get_nice_quest_phase(
                 questSelect=questSelect,
                 questHash=questHash,
                 rayshift_fallback=not quest_already_closed,
+                stage_call_ids={
+                    npc_id
+                    for stage in stages
+                    for npc_id in stage.script.get("call", [])
+                },
             )
 
         rayshift_quest_details = await quest_enemy_coro

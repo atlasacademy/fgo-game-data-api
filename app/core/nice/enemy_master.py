@@ -1,7 +1,7 @@
 from typing import Optional
 
-import orjson
-from orjson import JSONDecodeError
+import meteorjson
+from meteorjson import JSONDecodeError
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from ...config import Settings
@@ -32,7 +32,7 @@ def get_nice_enemy_master_battle(
 ) -> NiceEnemyMasterBattle:
     base_settings = {"base_url": settings.asset_url, "region": region}
     try:
-        script = orjson.loads(battle.script)
+        script = meteorjson.loads(battle.script)
     except JSONDecodeError:
         script = {}
     if "cutinId" in script:

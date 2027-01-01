@@ -1,7 +1,7 @@
 from enum import StrEnum
 from pathlib import Path
 
-import orjson
+import meteorjson
 
 file_path = Path(__file__)
 MAPPING_PATH = file_path.parent / "mappings"
@@ -41,38 +41,38 @@ class Translation(StrEnum):
 
 for translation_file in Translation.__members__.values():
     with open(MAPPING_PATH / f"{translation_file.value}.json", "rb") as fp:
-        TRANSLATIONS |= orjson.loads(fp.read())
+        TRANSLATIONS |= meteorjson.loads(fp.read())
 
 with open(MAPPING_PATH / "translation_override.json", "rb") as fp:
-    TRANSLATION_OVERRIDE: dict[Translation, dict[str, str]] = orjson.loads(fp.read())
+    TRANSLATION_OVERRIDE: dict[Translation, dict[str, str]] = meteorjson.loads(fp.read())
 
 
 ILLUSTRATOR_EN_TO_JP: dict[str, str] = {}
 with open(MAPPING_PATH / f"{Translation.ILLUSTRATOR.value}.json", "rb") as fp:
-    ILLUSTRATOR_EN_TO_JP = {v: k for k, v in orjson.loads(fp.read()).items() if k != v}
+    ILLUSTRATOR_EN_TO_JP = {v: k for k, v in meteorjson.loads(fp.read()).items() if k != v}
 
 CV_EN_TO_JP: dict[str, str] = {}
 with open(MAPPING_PATH / f"{Translation.CV.value}.json", "rb") as fp:
-    CV_EN_TO_JP = {v: k for k, v in orjson.loads(fp.read()).items() if k != v}
+    CV_EN_TO_JP = {v: k for k, v in meteorjson.loads(fp.read()).items() if k != v}
 
 
 EXTRA_CHARAFIGURES: dict[int, list[int]] = {}
 
 with open(MAPPING_PATH / "extra_charafigure.json", "rb") as fp:
     EXTRA_CHARAFIGURES = {
-        cf["svtId"]: sorted(cf["charaFigureIds"]) for cf in orjson.loads(fp.read())
+        cf["svtId"]: sorted(cf["charaFigureIds"]) for cf in meteorjson.loads(fp.read())
     }
 
 EXTRA_IMAGES: dict[int, list[str]] = {}
 
 with open(MAPPING_PATH / "extra_image.json", "rb") as fp:
     EXTRA_IMAGES = {
-        im["svtId"]: sorted(im["imageIds"]) for im in orjson.loads(fp.read())
+        im["svtId"]: sorted(im["imageIds"]) for im in meteorjson.loads(fp.read())
     }
 
 TRIAL_QUESTS: dict[int, list[int]] = {}
 
 with open(MAPPING_PATH / "trial_quests.json", "rb") as fp:
     TRIAL_QUESTS = {
-        tq["svtId"]: sorted(tq["questIds"]) for tq in orjson.loads(fp.read())
+        tq["svtId"]: sorted(tq["questIds"]) for tq in meteorjson.loads(fp.read())
     }

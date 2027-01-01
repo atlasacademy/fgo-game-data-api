@@ -2197,5 +2197,29 @@
     "isRec": true,
     "plusAction": 0,
     "isChangeMaxHp": false
+  },
+  "BUFFTYPE_252": {
+    "limit": 0,
+    "plusTypes": [
+      252
+    ],
+    "minusTypes": [],
+    "baseParam": 1000,
+    "baseValue": 0,
+    "isRec": true,
+    "plusAction": 0,
+    "isChangeMaxHp": false
+  },
+  "FUNCTION_ENEMY_TURN_END": {
+    "limit": 0,
+    "plusTypes": [
+      253
+    ],
+    "minusTypes": [],
+    "baseParam": 1000,
+    "baseValue": 0,
+    "isRec": true,
+    "plusAction": 0,
+    "isChangeMaxHp": false
   }
 }

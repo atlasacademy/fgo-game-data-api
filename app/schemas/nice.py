@@ -77,6 +77,9 @@ from .gameenums import (
     NiceMissionType,
     NiceNpcFollowerEntityFlag,
     NiceNpcServantFollowerFlag,
+    NiceOpeningMovieFlag,
+    NiceOpeningMovieMaterialPosType,
+    NiceOpeningMovieTiming,
     NicePayType,
     NicePurchaseType,
     NiceQuestAfterClearType,
@@ -278,6 +281,33 @@ class NiceCommonRelease(BaseModelORJson):
     condType: NiceCondType
     condId: int
     condNum: int
+
+
+class NiceOpeningMovieScript(BaseModelORJson):
+    groupId: int | None = None
+    timing: NiceOpeningMovieTiming | None = None
+    warId: int | None = None
+    isGrand: bool | None = None
+    grandPVparentId: int | None = None
+    playedFlagId: int | None = None
+    afterTransitionParam: str | None = None
+
+
+class NiceOpeningMovie(BaseModelORJson):
+    id: int
+    priority: int
+    name: str
+    movie: HttpUrl
+    eventId: int
+    materialPosType: NiceOpeningMovieMaterialPosType
+    materialPosValue: int
+    releaseConditions: list[NiceCommonRelease]
+    materialReleaseConditions: list[NiceCommonRelease]
+    playTime: int
+    flags: list[NiceOpeningMovieFlag]
+    startedAt: int
+    endedAt: int
+    script: NiceOpeningMovieScript
 
 
 class NiceBuff(BaseModelORJson):
@@ -614,6 +644,7 @@ class BaseVals(BaseModel):
     BattlePointValue: int | None = None
     BattlePointUiUpdateType: int | None = None
     BattlePointOverwrite: int | None = None
+    BattlePointUIUpdateOnTactical: int | None = None
     CheckOverChargeStageRange: list[str] | None = None
     CheckBattlePointPhaseRange: list[ValCheckBattlePointPhaseRange] | None = None
     StartingPosition: list[int] | None = None
@@ -722,6 +753,11 @@ class BaseVals(BaseModel):
     TypeIndividualityEachFunc: list[list[int]] | None = None
     NotRemoveOnShift: int | None = None
     ExecuteForEachTargetFuncExecution: int | None = None
+    TriggeredTargetNpRange: str | None = None
+    TriggeredStarRange: str | None = None
+    CheckSelectedNpRange: str | None = None
+    TriggeredTargetNpTurnRange: str | None = None
+    CheckSelectedNpTurnRange: str | None = None
 
     # These are not DataVals but guesses from SkillLvEntity and EventDropUpValInfo
     Individuality: Optional[int] = None
@@ -835,7 +871,7 @@ class SelectTreasureDeviceInfo(BaseModel):
 
 class CondBranchSkillInfo(BaseModel):
     condType: NiceBattleBranchSkillCondBranchType
-    condValue: list[int]
+    condValue: list[int] | None = None
     skillId: int
     detailText: str | None = None
     iconBuffId: int | None = None
@@ -862,6 +898,7 @@ class NiceSkillScript(BaseModel):
     tdChangeByBattlePoint: list[TdChangeByBattlePoint] | None = None
     selectTreasureDeviceInfo: list[SelectTreasureDeviceInfo] | None = None
     condBranchSkillInfo: list[CondBranchSkillInfo] | None = None
+    skillScript_2: int | None = None
 
 
 class NiceSkillAdd(BaseModelORJson):
@@ -1171,11 +1208,17 @@ class AscensionAddEntryCommonRelease(BaseModel):
     )
 
 
+class OverwriteValue(BaseModel):
+    id: int
+    value: str
+
+
 AscensionAddEntryInt = AscensionAddEntry[int]
 AscensionAddEntryStr = AscensionAddEntry[str]
 AscensionAddEntryHttpUrl = AscensionAddEntry[HttpUrl]
 AscensionAddEntryAttribte = AscensionAddEntry[Attribute]
 AscensionAddEntryListInt = AscensionAddEntry[list[int]]
+AscensionAddEntryListOverwriteValue = AscensionAddEntry[list[OverwriteValue]]
 
 
 class AscensionAdd(BaseModel):
@@ -1206,6 +1249,10 @@ class AscensionAdd(BaseModel):
     )
     overWriteTDRank: AscensionAddEntryStr = Field(..., title="NP rank changes")
     overWriteTDTypeText: AscensionAddEntryStr = Field(..., title="NP type changes")
+    overwriteSkillName: AscensionAddEntryListOverwriteValue = Field(
+        ..., title="Skill name changes"
+    )
+    overwriteSvtDetailName: AscensionAddEntryStr
     overwriteAtkBase: AscensionAddEntryInt
     overwriteAtkMax: AscensionAddEntryInt
     overwriteClassPassive: AscensionAddEntryListInt
@@ -3121,8 +3168,15 @@ class NiceQuestPhaseFixedMasterEquip(BaseModelORJson):
     defaultLv: int | None = None
 
 
+class NiceQuestPhaseOverwriteLimitCount(BaseModelORJson):
+    svtId: int
+    limitCount: int
+    iconId: int | None = None
+
+
 class NiceQuestPhaseExtraDetail(BaseModelORJson):
     questSelect: list[int] | None = None
+    phaseRouteSelect: int | None = None
     singleForceSvtId: int | None = None
     hintTitle: str | None = None
     hintMessage: str | None = None
@@ -3130,6 +3184,7 @@ class NiceQuestPhaseExtraDetail(BaseModelORJson):
     aiMultiNpc: list[NiceQuestPhaseAiNpc] | None = None
     overwriteEquipSkills: NiceQuestPhaseOverwriteEquipSkills | None = None
     addEquipSkills: NiceQuestPhaseOverwriteEquipSkills | None = None
+    overwriteSvtLimitCounts: list[NiceQuestPhaseOverwriteLimitCount] | None = None
     waveSetup: int | None = None  # U Olga Marie Quest
     interruptibleQuest: int | None = None
     masterImageId: int | None = None
@@ -3138,12 +3193,17 @@ class NiceQuestPhaseExtraDetail(BaseModelORJson):
     masterSkillDelay: int | None = None
     masterSkillDelayInfo: str | None = None
     isUseGrandBoard: int | None = None
+    isUseGrandBoardInitPos: list[int] | None = None
+    ignoreSyncEquipGrand: int | None = None
     turn: int | None = None
     LimitAct: StageLimitActType | None = None
     fixedMasterEquip: NiceQuestPhaseFixedMasterEquip | None = None
     isInfinityCost: int | None = None
     # overwriteSvtTreasureDeviceLv: dict[int, int] | None = None
     battleFinishMovie: HttpUrl | None = None
+    movieFolder: str | None = None
+    maleMovieFolder: str | None = None
+    femaleMovieFolder: str | None = None
     eventDeckIndex: int | None = None  # support init deck index
 
 
@@ -3156,6 +3216,10 @@ class NiceRestriction(BaseModelORJson):
     targetVals2: list[int]
 
 
+class NiceQuestPhaseRestrictionScript(BaseModelORJson):
+    releaseConditions: list[NiceCommonRelease] | None = None
+
+
 class NiceQuestPhaseRestriction(BaseModelORJson):
     restriction: NiceRestriction
     priority: int
@@ -3163,7 +3227,7 @@ class NiceQuestPhaseRestriction(BaseModelORJson):
     dialogMessage: str
     noticeMessage: str
     title: str
-    # script:
+    script: NiceQuestPhaseRestrictionScript
 
 
 class NiceQuestPhase(NiceQuest):

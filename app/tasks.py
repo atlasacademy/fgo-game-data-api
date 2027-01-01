@@ -6,7 +6,7 @@ from typing import Any, Iterable, Union
 
 import aiofiles
 import httpx
-import orjson
+import meteorjson
 import psutil
 from fastapi.concurrency import run_in_threadpool
 from git import Repo
@@ -36,6 +36,7 @@ from .core.nice.item import get_all_nice_items
 from .core.nice.mc import get_all_nice_mcs
 from .core.nice.mm import get_all_nice_mms
 from .core.nice.nice import get_nice_equip_model, get_nice_servant_model
+from .core.nice.opening_movie import get_nice_opening_movies
 from .core.nice.war import get_nice_war
 from .core.raw import get_all_bgm_entities, get_servant_entity
 from .core.utils import get_translation
@@ -66,6 +67,7 @@ from .schemas.nice import (
     NiceGacha,
     NiceItem,
     NiceMasterMission,
+    NiceOpeningMovie,
     NiceQuest,
     NiceServant,
     NiceShop,
@@ -100,7 +102,7 @@ async def dump_normal(
     export_path: Path, file_name: str, data: Any
 ) -> None:  # pragma: no cover
     async with aiofiles.open(export_path / f"{file_name}.json", "wb") as fp:
-        await fp.write(orjson.dumps(data, option=orjson.OPT_NON_STR_KEYS))
+        await fp.write(meteorjson.dumps(data, option=meteorjson.OPT_NON_STR_KEYS))
 
 
 async def dump_orjson(
@@ -314,6 +316,12 @@ async def dump_nice_events(
     util: ExportUtil, all_event_data: list[NiceEvent]
 ) -> None:  # pragma: no cover
     await util.dump_orjson("nice_event", all_event_data)
+
+
+async def dump_nice_opening_movies(
+    util: ExportUtil, all_movie_data: list[NiceOpeningMovie]
+) -> None:  # pragma: no cover
+    await util.dump_orjson("nice_opening_movie", all_movie_data)
 
 
 async def util_get_nice_shops_from_raw(
@@ -681,6 +689,10 @@ async def generate_exports(
             await dump_nice_events(util, nice_events)
 
             async with engine.connect() as conn:
+                nice_opening_movies = await get_nice_opening_movies(conn, util.region)
+            await dump_nice_opening_movies(util, nice_opening_movies)
+
+            async with engine.connect() as conn:
                 raw_constants = await fetch.get_everything(conn, MstConstant)
 
             repo_info = await get_repo_version(redis, region)
@@ -688,7 +700,7 @@ async def generate_exports(
                 info_path = export_path / "info.json"
                 if info_path.exists():
                     repo_info = RepoInfo.model_validate(
-                        orjson.loads(info_path.read_bytes())
+                        meteorjson.loads(info_path.read_bytes())
                     )
 
             export_info = await get_region_version(redis, region)
@@ -772,7 +784,7 @@ async def get_region_info(
     }
 
     with open(region_folder / "gamedatatop.json", "rb") as fp:
-        gametop = orjson.loads(fp.read())
+        gametop = meteorjson.loads(fp.read())
         response: dict[str, Any] = gametop["response"][0]["success"]
         if region in (Region.CN, Region.TW):
             export_info |= {"dataVer": response["version"]}
@@ -782,8 +794,8 @@ async def get_region_info(
                 "dateVer": response["dateVer"],
             }
         if region in (Region.JP, Region.NA, Region.KR):
-            with open(region_folder / "metadata" / "assetbundle.json") as fp:
-                export_info["assetbundle"] = orjson.loads(fp.read())
+            asset_bundle = region_folder / "metadata" / "assetbundle.json"
+            export_info["assetbundle"] = meteorjson.loads(asset_bundle.read_bytes())
 
     return export_info
 

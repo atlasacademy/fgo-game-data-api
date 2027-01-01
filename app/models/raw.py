@@ -12,7 +12,10 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TEXT
 from sqlalchemy.sql import cast, func
 
+from ..config import Settings
 from .base import metadata
+
+settings = Settings()
 
 mstConstant = Table(
     "mstConstant",
@@ -792,7 +795,12 @@ mstSvtComment = Table(
     Column("condValues", ARRAY(Integer)),
 )
 
-Index("ix_mstSvtComment_comment", mstSvtComment.c.comment, postgresql_using="pgroonga")
+if not settings.skip_script_fulltext:
+    Index(
+        "ix_mstSvtComment_comment",
+        mstSvtComment.c.comment,
+        postgresql_using="pgroonga",
+    )
 
 
 mstSvtCommentAdd = Table(
@@ -1210,6 +1218,13 @@ mstShop = Table(
     Column("bgImageId", Integer),
     Column("openedAt", BigInteger),
     Column("closedAt", BigInteger),
+)
+
+mstShopGroup = Table(
+    "mstShopGroup",
+    metadata,
+    Column("shopId", Integer, primary_key=True),
+    Column("groupId", Integer, primary_key=True, index=True),
 )
 
 mstShopRelease = Table(
@@ -1969,6 +1984,26 @@ mstEventPointActivity = Table(
     Column("objectId", Integer),
     Column("objectValue", BigInteger),
     Column("point", Integer),
+)
+
+
+mstOpeningMovie = Table(
+    "mstOpeningMovie",
+    metadata,
+    Column("script", JSONB),
+    Column("id", Integer),
+    Column("priority", Integer),
+    Column("name", String),
+    Column("movieName", String),
+    Column("commonReleaseId", Integer),
+    Column("materialCommonReleaseId", Integer),
+    Column("materialPosType", Integer),
+    Column("materialPosValue", Integer),
+    Column("eventId", Integer, index=True, server_default=text("0")),
+    Column("moviePlayTime", Integer, server_default=text("0")),
+    Column("flag", BigInteger),
+    Column("startedAt", BigInteger),
+    Column("endedAt", BigInteger),
 )
 
 
@@ -2950,11 +2985,17 @@ ScriptFileList = Table(
     Column("textScript", TEXT),
 )
 
-Index("ix_ScriptFileList_raw", ScriptFileList.c.rawScript, postgresql_using="pgroonga")
-
-Index(
-    "ix_ScriptFileList_text", ScriptFileList.c.textScript, postgresql_using="pgroonga"
-)
+if not settings.skip_script_fulltext:
+    Index(
+        "ix_ScriptFileList_raw",
+        ScriptFileList.c.rawScript,
+        postgresql_using="pgroonga",
+    )
+    Index(
+        "ix_ScriptFileList_text",
+        ScriptFileList.c.textScript,
+        postgresql_using="pgroonga",
+    )
 
 AssetStorage = Table(
     "AssetStorage",
@@ -3025,6 +3066,7 @@ TABLES_TO_BE_LOADED = [
     [mstEventCommandAssist],
     [mstHeelPortrait],
     [mstEventMural],
+    [mstOpeningMovie],
     [
         mstWarBoard,
         mstWarBoardStage,
@@ -3060,7 +3102,7 @@ TABLES_TO_BE_LOADED = [
     [mstQuest],
     [mstQuestPhase],
     [mstSetItem],
-    [mstShop, mstShopRelease, mstShopScript],
+    [mstShop, mstShopGroup, mstShopRelease, mstShopScript],
     [
         mstSkill,
         mstSkillAdd,

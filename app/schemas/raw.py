@@ -1072,6 +1072,11 @@ class MstShop(BaseModelORJson):
     closedAt: int  # 1530676799
 
 
+class MstShopGroup(BaseModelORJson):
+    shopId: int
+    groupId: int
+
+
 class MstShopScript(BaseModelORJson):
     ignoreEventIds: list[int]
     shopId: int
@@ -1629,6 +1634,23 @@ class MstEventMural(BaseModelORJson):
     condQuestId: int
     condQuestPhase: int
     flag: int | None = None
+
+
+class MstOpeningMovie(BaseModelORJson):
+    script: dict[str, Any]
+    id: int
+    priority: int
+    name: str
+    movieName: str
+    commonReleaseId: int
+    materialCommonReleaseId: int
+    materialPosType: int
+    materialPosValue: int
+    eventId: int = 0
+    moviePlayTime: int = 0
+    flag: int
+    startedAt: int
+    endedAt: int
 
 
 class MstEventPointActivity(BaseModelORJson):
@@ -2479,6 +2501,7 @@ class QuestPhaseEntity(QuestEntity):
     mstQuestRestriction: list[MstQuestRestriction]
     mstQuestRestrictionInfo: list[MstQuestRestrictionInfo]
     mstRestriction: list[MstRestriction]
+    mstCommonRelease: list[MstCommonRelease] = []
     mstQuestHint: list[MstQuestHint] = []
 
 
@@ -2494,6 +2517,11 @@ class BgmEntity(BaseModelORJson):
     mstClosedMessage: list[MstClosedMessage]
     mstShop: MstShop | None = None
     mstItem: MstItem | None = None
+
+
+class OpeningMovieEntity(BaseModelORJson):
+    mstOpeningMovie: MstOpeningMovie
+    mstCommonRelease: list[MstCommonRelease]
 
 
 class EventEntity(BaseModelORJson):
@@ -2586,6 +2614,7 @@ class WarEntity(BaseModelORJson):
 
 class ShopEntity(BaseModelORJson):
     mstShop: MstShop
+    mstShopGroup: list[MstShopGroup]
     mstSetItem: list[MstSetItem]
     mstShopRelease: list[MstShopRelease]
     mstShopScript: MstShopScript | None = None

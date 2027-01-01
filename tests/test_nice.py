@@ -1,4 +1,4 @@
-import orjson
+import meteorjson
 import pytest
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio.engine import AsyncConnection
@@ -654,6 +654,11 @@ class TestServantSpecial:
         nice_skill = await client.get("/nice/NA/skill/962219")
         assert nice_skill.json()["aiIds"]["field"] == [94031791]
 
+    async def test_skill_script_2(self, client: AsyncClient) -> None:
+        response = await client.get("/nice/JP/skill/2746650")
+        assert response.status_code == 200
+        assert response.json()["script"]["skillScript_2"] == 1
+
     async def test_overwrite_script(self, client: AsyncClient) -> None:
         summer_okita = await client.get("/nice/JP/servant/267?lang=en")
         ascensionAdd = summer_okita.json()["ascensionAdd"]
@@ -726,7 +731,7 @@ class TestServantSpecial:
 
         test_script = {"kill": 3, "changeAttri": 2, "forceDropItem": 1}
         parsed_script = get_enemy_script(test_script).json(exclude_unset=True)
-        assert orjson.loads(parsed_script) == {
+        assert meteorjson.loads(parsed_script) == {
             "changeAttri": "sky",
             "deathType": "effect",
             "forceDropItem": True,
@@ -867,7 +872,7 @@ def test_nice_voice_summon_script() -> None:
     )
 
     expected = get_response_data("test_data_nice", "svt_voice_summon_script")
-    assert orjson.loads(nice_voice.json()) == expected
+    assert nice_voice.model_dump(mode="json") == expected
 
 
 def test_asset_set_url() -> None:
@@ -886,4 +891,6 @@ def test_asset_set_url() -> None:
         "cc": None,
         "equip": None,
         "story": None,
+        "imagePartsGroup": None,
+        "transformGroup": None,
     }

@@ -300,6 +300,8 @@ class FuncType(IntEnum):
     SET_BATTLE_MISSION_VALUE_AS_MAX = 168
     ADD_STATE_USER_EQUIP_SKILL_AVAILABLE = 169
     ADD_STATE_SHORT_USER_EQUIP_SKILL_AVAILABLE = 170
+    SET_NP = 171
+    SET_NPTURN = 172
 
 
 class NiceFuncType(StrEnum):
@@ -438,6 +440,8 @@ class NiceFuncType(StrEnum):
     setBattleMissionValueAsMax = "setBattleMissionValueAsMax"
     addStateUserEquipSkillAvailable = "addStateUserEquipSkillAvailable"
     addStateShortUserEquipSkillAvailable = "addStateShortUserEquipSkillAvailable"
+    setNp = "setNp"
+    setNpturn = "setNpturn"
 
 
 FUNC_TYPE_NAME: dict[int, NiceFuncType] = {
@@ -574,6 +578,8 @@ FUNC_TYPE_NAME: dict[int, NiceFuncType] = {
     168: NiceFuncType.setBattleMissionValueAsMax,
     169: NiceFuncType.addStateUserEquipSkillAvailable,
     170: NiceFuncType.addStateShortUserEquipSkillAvailable,
+    171: NiceFuncType.setNp,
+    172: NiceFuncType.setNpturn,
 }
 
 
@@ -952,6 +958,8 @@ class BuffType(IntEnum):
     ADD_MAX_BATTLE_POINT = 249
     SUB_MAX_BATTLE_POINT = 250
     SELFTURNPROGRESS_FUNCTION = 251
+    BUFFTYPE_252 = 252
+    ENEMY_TURN_END_FUNCTION = 253
     TO_FIELD_CHANGE_FIELD = 10001
     TO_FIELD_AVOID_BUFF = 10002
     TO_FIELD_SUB_INDIVIDUALITY_FIELD = 10003
@@ -1192,6 +1200,8 @@ class NiceBuffType(StrEnum):
     addMaxBattlePoint = "addMaxBattlePoint"
     subMaxBattlePoint = "subMaxBattlePoint"
     selfturnprogressFunction = "selfturnprogressFunction"
+    bufftype252 = "bufftype252"
+    enemyTurnEndFunction = "enemyTurnEndFunction"
     toFieldChangeField = "toFieldChangeField"
     toFieldAvoidBuff = "toFieldAvoidBuff"
     toFieldSubIndividualityField = "toFieldSubIndividualityField"
@@ -1433,6 +1443,8 @@ BUFF_TYPE_NAME: dict[int, NiceBuffType] = {
     249: NiceBuffType.addMaxBattlePoint,
     250: NiceBuffType.subMaxBattlePoint,
     251: NiceBuffType.selfturnprogressFunction,
+    252: NiceBuffType.bufftype252,
+    253: NiceBuffType.enemyTurnEndFunction,
     10001: NiceBuffType.toFieldChangeField,
     10002: NiceBuffType.toFieldAvoidBuff,
     10003: NiceBuffType.toFieldSubIndividualityField,
@@ -1622,6 +1634,8 @@ class BuffAction(IntEnum):
     LIMIT_MIN_NP = 173
     MAX_BATTLE_POINT = 174
     FUNCTION_SELFTURNPROGRESS = 175
+    BUFFTYPE_252 = 176
+    FUNCTION_ENEMY_TURN_END = 177
 
 
 class NiceBuffAction(StrEnum):
@@ -1803,6 +1817,8 @@ class NiceBuffAction(StrEnum):
     limitMinNp = "limitMinNp"
     maxBattlePoint = "maxBattlePoint"
     functionSelfturnprogress = "functionSelfturnprogress"
+    bufftype252 = "bufftype252"
+    functionEnemyTurnEnd = "functionEnemyTurnEnd"
 
 
 BUFF_ACTION_NAME: dict[int, NiceBuffAction] = {
@@ -1982,6 +1998,8 @@ BUFF_ACTION_NAME: dict[int, NiceBuffAction] = {
     173: NiceBuffAction.limitMinNp,
     174: NiceBuffAction.maxBattlePoint,
     175: NiceBuffAction.functionSelfturnprogress,
+    176: NiceBuffAction.bufftype252,
+    177: NiceBuffAction.functionEnemyTurnEnd,
 }
 
 
@@ -2190,112 +2208,119 @@ class DataValsType(IntEnum):
     BattlePointValue = 177
     BattlePointUiUpdateType = 178
     BattlePointOverwrite = 179
-    CheckOverChargeStageRange = 180
-    CheckBattlePointPhaseRange = 181
-    StartingPosition = 182
-    FriendShipAbove = 183
-    DamageRateBattlePointPhase = 184
-    ParamAddBattlePointPhaseId = 185
-    ParamAddBattlePointPhaseValue = 186
-    ShortenMaxCountEachSkill = 187
-    ChargeHpMaxBeforeBreakGaugeUp = 188
-    TargetFunctionIndividuality = 189
-    TargetBuffIndividuality = 190
-    TargetEnemyClass = 191
-    ParamAddIndividualityTargetType = 192
-    TriggeredFuncIndexAndCheckList = 193
-    FuncCheckTargetIndividualityTargetType = 194
-    FuncCheckTargetIndividualityCountHigher = 195
-    FuncCheckTargetIndividualityCountLower = 196
-    FuncCheckTargetIndividualityCountEqual = 197
-    ParamAddSelfIndividualityAndCheck = 198
-    ParamAddOpIndividualityAndCheck = 199
-    ParamAddFieldIndividualityAndCheck = 200
-    SnapShotParamAddSelfIndividualityAndCheck = 201
-    SnapShotParamAddOpIndividualityAndCheck = 202
-    SnapShotParamAddFieldIndividualityAndCheck = 203
-    EnemyCountChangeTime = 204
-    EnemyCountChangeEffectId = 205
-    EnemyCountWaitTimeAfterMessage = 206
-    WaitMessageEnd = 207
-    ContinueDisplayMessage = 208
-    MessageStartDelayTime = 209
-    StartIntervalTurn = 210
-    StartIntervalCount = 211
-    CommonReleaseId = 212
-    ForceTurnProgressIfTimingIsOverInPartyTurn = 213
-    ForceTurnProgressIfTimingIsOverInOpponentTurn = 214
-    OverwriteFuncInvalidType = 215
-    BgmFadeTime = 216
-    KeepChangeModelAfterContinue = 217
-    DefenceDamageHigher = 218
-    SameIndivBuffActorOnField = 219
-    SyncUsedSameIndivBuffActorOnField = 220
-    OnlyMaxFuncGroupId = 221
-    UseAttack = 222
-    CondParamAddType = 223
-    CondParamAddValue = 224
-    CondParamAddMaxValue = 225
-    CondParamAddTargetId = 226
-    CondParamRangeType = 227
-    CondParamRangeMaxCount = 228
-    CondParamRangeMaxValue = 229
-    CondParamRangeTargetId = 230
-    ExecOnce = 231
-    ApplyBuffIndividuality = 232
-    ExecWhenCanNotAttack = 233
-    ExecEvenCardSelectState = 234
-    IgnoredCheckBuffType = 235
-    OverwriteShift = 236
-    IgnoreShiftWhiteFade = 237
-    BackStepTargets = 238
-    ReplacePositionTargets = 239
-    ApplySupportSvt = 240
-    ApplyHighestValueInFieldGroup = 241
-    IsClassIconChangeSaveGrand = 242
-    ExecuteEffectId = 243
-    PriorityUpHate = 244
-    JudgeUseEveryTime = 245
-    IgnoreDeathRate = 246
-    SubstituteRate = 247
-    SubstituteResist = 248
-    UseSvtResistRate = 249
-    UseBuffResistRate = 250
-    SubstituteSkillId = 251
-    SubstituteSkillLv = 252
-    ResistSkillId = 253
-    ResistSkillLv = 254
-    SubstitutePopupText = 255
-    SubstitutePopupIconId = 256
-    ResistPopupText = 257
-    ResistPopupIconId = 258
-    SubstituteEffectList = 259
-    ResistEffectList = 260
-    EnablePassiveBuffConvert = 261
-    FieldBuffApplyTarget = 262
-    MaxGainNp = 263
-    MaxHastenNpTurn = 264
-    FunctionTriggerActorTargetFlag = 265
-    IsTurnProgressWithoutGrantActor = 266
-    IsFuncCheckFieldIndividuality = 267
-    IgnoreTargetFuncResult = 268
-    ExecuteWhenHideText = 269
-    SkipCheckAlive = 270
-    CallServantPosition = 271
-    NotActIfAlreadyAvoidStateBuff = 272
-    AvoidFieldBuff = 273
-    UseUserSpecifiedLimitCount = 274
-    ParamAddOpCheckDead = 275
-    ResultAggregateGroupId = 276
-    SelfTurnProgressGroup = 277
-    EnemyCountWaitTimeAfterEffect = 278
-    TriggeredTargetBattlePointRateRange = 279
-    OnlyAvailableSkill = 280
-    UserEquipSkillMaxTargetNum = 281
-    ShowMasterPopupDuringNoblePhantasm = 282
-    TypeIndividualityEachFunc = 283
-    NotRemoveOnShift = 284
-    ExecuteForEachTargetFuncExecution = 285
+    BattlePointUIUpdateOnTactical = 180
+    CheckOverChargeStageRange = 181
+    CheckBattlePointPhaseRange = 182
+    StartingPosition = 183
+    FriendShipAbove = 184
+    DamageRateBattlePointPhase = 185
+    ParamAddBattlePointPhaseId = 186
+    ParamAddBattlePointPhaseValue = 187
+    ShortenMaxCountEachSkill = 188
+    ChargeHpMaxBeforeBreakGaugeUp = 189
+    TargetFunctionIndividuality = 190
+    TargetBuffIndividuality = 191
+    TargetEnemyClass = 192
+    ParamAddIndividualityTargetType = 193
+    TriggeredFuncIndexAndCheckList = 194
+    FuncCheckTargetIndividualityTargetType = 195
+    FuncCheckTargetIndividualityCountHigher = 196
+    FuncCheckTargetIndividualityCountLower = 197
+    FuncCheckTargetIndividualityCountEqual = 198
+    ParamAddSelfIndividualityAndCheck = 199
+    ParamAddOpIndividualityAndCheck = 200
+    ParamAddFieldIndividualityAndCheck = 201
+    SnapShotParamAddSelfIndividualityAndCheck = 202
+    SnapShotParamAddOpIndividualityAndCheck = 203
+    SnapShotParamAddFieldIndividualityAndCheck = 204
+    EnemyCountChangeTime = 205
+    EnemyCountChangeEffectId = 206
+    EnemyCountWaitTimeAfterMessage = 207
+    WaitMessageEnd = 208
+    ContinueDisplayMessage = 209
+    MessageStartDelayTime = 210
+    StartIntervalTurn = 211
+    StartIntervalCount = 212
+    CommonReleaseId = 213
+    ForceTurnProgressIfTimingIsOverInPartyTurn = 214
+    ForceTurnProgressIfTimingIsOverInOpponentTurn = 215
+    OverwriteFuncInvalidType = 216
+    BgmFadeTime = 217
+    KeepChangeModelAfterContinue = 218
+    DefenceDamageHigher = 219
+    SameIndivBuffActorOnField = 220
+    SyncUsedSameIndivBuffActorOnField = 221
+    OnlyMaxFuncGroupId = 222
+    UseAttack = 223
+    CondParamAddType = 224
+    CondParamAddValue = 225
+    CondParamAddMaxValue = 226
+    CondParamAddTargetId = 227
+    CondParamRangeType = 228
+    CondParamRangeMaxCount = 229
+    CondParamRangeMaxValue = 230
+    CondParamRangeTargetId = 231
+    ExecOnce = 232
+    ApplyBuffIndividuality = 233
+    ExecWhenCanNotAttack = 234
+    ExecEvenCardSelectState = 235
+    IgnoredCheckBuffType = 236
+    OverwriteShift = 237
+    IgnoreShiftWhiteFade = 238
+    BackStepTargets = 239
+    ReplacePositionTargets = 240
+    ApplySupportSvt = 241
+    ApplyPlayerSvt = 242
+    ApplyHighestValueInFieldGroup = 243
+    IsClassIconChangeSaveGrand = 244
+    ExecuteEffectId = 245
+    PriorityUpHate = 246
+    JudgeUseEveryTime = 247
+    IgnoreDeathRate = 248
+    SubstituteRate = 249
+    SubstituteResist = 250
+    UseSvtResistRate = 251
+    UseBuffResistRate = 252
+    SubstituteSkillId = 253
+    SubstituteSkillLv = 254
+    ResistSkillId = 255
+    ResistSkillLv = 256
+    SubstitutePopupText = 257
+    SubstitutePopupIconId = 258
+    ResistPopupText = 259
+    ResistPopupIconId = 260
+    SubstituteEffectList = 261
+    ResistEffectList = 262
+    EnablePassiveBuffConvert = 263
+    FieldBuffApplyTarget = 264
+    MaxGainNp = 265
+    MaxHastenNpTurn = 266
+    FunctionTriggerActorTargetFlag = 267
+    IsTurnProgressWithoutGrantActor = 268
+    IsFuncCheckFieldIndividuality = 269
+    IgnoreTargetFuncResult = 270
+    ExecuteWhenHideText = 271
+    SkipCheckAlive = 272
+    CallServantPosition = 273
+    NotActIfAlreadyAvoidStateBuff = 274
+    AvoidFieldBuff = 275
+    UseUserSpecifiedLimitCount = 276
+    ParamAddOpCheckDead = 277
+    ResultAggregateGroupId = 278
+    SelfTurnProgressGroup = 279
+    EnemyCountWaitTimeAfterEffect = 280
+    TriggeredTargetBattlePointRateRange = 281
+    OnlyAvailableSkill = 282
+    UserEquipSkillMaxTargetNum = 283
+    ShowMasterPopupDuringNoblePhantasm = 284
+    TypeIndividualityEachFunc = 285
+    NotRemoveOnShift = 286
+    ExecuteForEachTargetFuncExecution = 287
+    TriggeredTargetNpRange = 288
+    TriggeredStarRange = 289
+    CheckSelectedNpRange = 290
+    TriggeredTargetNpTurnRange = 291
+    CheckSelectedNpTurnRange = 292
 
 
 class ClassRelationOverwriteType(IntEnum):
@@ -2542,8 +2567,8 @@ class ShopType(IntEnum):
     EVENT_SVT_EQUIP = 16
     EXCHANGE_SVT_COIN = 17
     CLASS_BOARD_RESET = 18
-    EX_ROOM_SHOP = 19
-    EX_ROOM_SHOP_DAILY = 20
+    ANGELIC_BAZAAR = 19
+    ANGELIC_BAZAAR_DAILY = 20
 
 
 class NiceShopType(StrEnum):
@@ -2568,8 +2593,8 @@ class NiceShopType(StrEnum):
     eventSvtEquip = "eventSvtEquip"
     exchangeSvtCoin = "exchangeSvtCoin"
     classBoardReset = "classBoardReset"
-    exRoomShop = "exRoomShop"
-    exRoomShopDaily = "exRoomShopDaily"
+    angelicBazaar = "angelicBazaar"
+    angelicBazaarDaily = "angelicBazaarDaily"
 
 
 SHOP_TYPE_NAME: dict[int, NiceShopType] = {
@@ -2592,8 +2617,8 @@ SHOP_TYPE_NAME: dict[int, NiceShopType] = {
     16: NiceShopType.eventSvtEquip,
     17: NiceShopType.exchangeSvtCoin,
     18: NiceShopType.classBoardReset,
-    19: NiceShopType.exRoomShop,
-    20: NiceShopType.exRoomShopDaily,
+    19: NiceShopType.angelicBazaar,
+    20: NiceShopType.angelicBazaarDaily,
 }
 
 
@@ -3070,6 +3095,7 @@ class CondType(IntEnum):
     FAVORITE_SVT_ID_EQUAL = 291
     EVENT_BALLOT_SUBMITTED = 292
     EVENT_BALLOT_NOT_SUBMITTED = 293
+    SVT_OFFICIALLY_JOIN = 294
 
 
 class NiceCondType(StrEnum):
@@ -3359,6 +3385,7 @@ class NiceCondType(StrEnum):
     favoriteSvtIdEqual = "favoriteSvtIdEqual"
     eventBallotSubmitted = "eventBallotSubmitted"
     eventBallotNotSubmitted = "eventBallotNotSubmitted"
+    svtOfficiallyJoin = "svtOfficiallyJoin"
 
 
 COND_TYPE_NAME: dict[int, NiceCondType] = {
@@ -3646,6 +3673,7 @@ COND_TYPE_NAME: dict[int, NiceCondType] = {
     291: NiceCondType.favoriteSvtIdEqual,
     292: NiceCondType.eventBallotSubmitted,
     293: NiceCondType.eventBallotNotSubmitted,
+    294: NiceCondType.svtOfficiallyJoin,
 }
 
 
@@ -4806,6 +4834,7 @@ class WarOverwriteType(IntEnum):
     MATERIAL_HEADER_IMG_ID = 29
     MATERIAL_GALLERY_HEADER_IMG_ID = 30
     STAND_FIGURE_VISIBLE = 31
+    CHAPTER_NEXT_ICON_POS = 32
 
 
 class NiceWarOverwriteType(StrEnum):
@@ -4842,6 +4871,7 @@ class NiceWarOverwriteType(StrEnum):
     materialHeaderImgId = "materialHeaderImgId"
     materialGalleryHeaderImgId = "materialGalleryHeaderImgId"
     standFigureVisible = "standFigureVisible"
+    chapterNextIconPos = "chapterNextIconPos"
 
 
 WAR_OVERWRITE_TYPE_NAME: dict[int, NiceWarOverwriteType] = {
@@ -4876,6 +4906,7 @@ WAR_OVERWRITE_TYPE_NAME: dict[int, NiceWarOverwriteType] = {
     29: NiceWarOverwriteType.materialHeaderImgId,
     30: NiceWarOverwriteType.materialGalleryHeaderImgId,
     31: NiceWarOverwriteType.standFigureVisible,
+    32: NiceWarOverwriteType.chapterNextIconPos,
 }
 
 
@@ -5717,7 +5748,7 @@ class MissionType(IntEnum):
     LIMITED = 5
     COMPLETE = 6
     RANDOM = 7
-    EX_ROOM = 8
+    HELLISH_ORDEAL = 8
 
 
 class NiceMissionType(StrEnum):
@@ -5731,7 +5762,7 @@ class NiceMissionType(StrEnum):
     limited = "limited"
     complete = "complete"
     random = "random"
-    exRoom = "exRoom"
+    hellishOrdeal = "hellishOrdeal"
 
 
 MISSION_TYPE_NAME: dict[int, NiceMissionType] = {
@@ -5743,7 +5774,7 @@ MISSION_TYPE_NAME: dict[int, NiceMissionType] = {
     5: NiceMissionType.limited,
     6: NiceMissionType.complete,
     7: NiceMissionType.random,
-    8: NiceMissionType.exRoom,
+    8: NiceMissionType.hellishOrdeal,
 }
 
 
@@ -6927,6 +6958,7 @@ class GachaFlag(IntEnum):
     PC_MESSAGE = 2
     BONUS_SELECT = 8
     DISPLAY_FEATURED_SVT = 16
+    FLAG_6 = 64
 
 
 class NiceGachaFlag(StrEnum):
@@ -6935,12 +6967,14 @@ class NiceGachaFlag(StrEnum):
     pcMessage = "pcMessage"
     bonusSelect = "bonusSelect"
     displayFeaturedSvt = "displayFeaturedSvt"
+    flag6 = "flag6"
 
 
 GACHA_FLAG_NAME: dict[int, NiceGachaFlag] = {
     2: NiceGachaFlag.pcMessage,
     8: NiceGachaFlag.bonusSelect,
     16: NiceGachaFlag.displayFeaturedSvt,
+    64: NiceGachaFlag.flag6,
 }
 
 
@@ -6977,6 +7011,7 @@ class SvtDeadType(IntEnum):
     ENERGY = 5
     CRYSTAL = 6
     EXPLOSION = 7
+    MELT = 8
 
 
 class NiceSvtDeadType(StrEnum):
@@ -6990,6 +7025,7 @@ class NiceSvtDeadType(StrEnum):
     energy = "energy"
     crystal = "crystal"
     explosion = "explosion"
+    melt = "melt"
 
 
 SVT_DEAD_TYPE_NAME: dict[int, NiceSvtDeadType] = {
@@ -7001,6 +7037,7 @@ SVT_DEAD_TYPE_NAME: dict[int, NiceSvtDeadType] = {
     5: NiceSvtDeadType.energy,
     6: NiceSvtDeadType.crystal,
     7: NiceSvtDeadType.explosion,
+    8: NiceSvtDeadType.melt,
 }
 
 
@@ -7168,9 +7205,9 @@ class ItemTransitionType(IntEnum):
     REVIVAL_ITEM = 17
     BLANK_EARTH_SCENARIO = 18
     LOGIN_BONUS = 19
-    EX_ROOM_QUEST = 20
-    EX_ROOM_MISSION = 21
-    EX_ROOM_SHOP = 22
+    HELLISH_QUEST = 20
+    HELLISH_MISSION = 21
+    ANGELIC_BAZAAR = 22
 
 
 class NiceItemTransitionType(StrEnum):
@@ -7196,9 +7233,9 @@ class NiceItemTransitionType(StrEnum):
     revivalItem = "revivalItem"
     blankEarthScenario = "blankEarthScenario"
     loginBonus = "loginBonus"
-    exRoomQuest = "exRoomQuest"
-    exRoomMission = "exRoomMission"
-    exRoomShop = "exRoomShop"
+    hellishQuest = "hellishQuest"
+    hellishMission = "hellishMission"
+    angelicBazaar = "angelicBazaar"
 
 
 ITEM_TRANSITION_TYPE_NAME: dict[int, NiceItemTransitionType] = {
@@ -7222,9 +7259,9 @@ ITEM_TRANSITION_TYPE_NAME: dict[int, NiceItemTransitionType] = {
     17: NiceItemTransitionType.revivalItem,
     18: NiceItemTransitionType.blankEarthScenario,
     19: NiceItemTransitionType.loginBonus,
-    20: NiceItemTransitionType.exRoomQuest,
-    21: NiceItemTransitionType.exRoomMission,
-    22: NiceItemTransitionType.exRoomShop,
+    20: NiceItemTransitionType.hellishQuest,
+    21: NiceItemTransitionType.hellishMission,
+    22: NiceItemTransitionType.angelicBazaar,
 }
 
 
@@ -7339,6 +7376,111 @@ SVT_CLASS_GROUP_TYPE_NAME: dict[int, NiceSvtClassGroupType] = {
     1: NiceSvtClassGroupType.normal,
     2: NiceSvtClassGroupType.other,
     3: NiceSvtClassGroupType.all,
+}
+
+
+class SvtClassAttriType(IntEnum):
+    SABER = 1
+    ARCHER = 2
+    LANCER = 3
+    RIDER = 4
+    CASTER = 5
+    ASSASSIN = 6
+    BERSERKER = 7
+    SHIELDER = 8
+    RULER = 9
+    ALTEREGO = 10
+    AVENGER = 11
+    SABER_2 = 13
+    ARCHER_2 = 14
+    LANCER_2 = 15
+    RIDER_2 = 16
+    CASTER_2 = 17
+    ASSASSIN_2 = 18
+    BERSERKER_2 = 19
+    BEAST_II = 20
+    BEAST_I = 22
+    MOONCANCER = 23
+    BEAST_III_R = 24
+    FOREIGNER = 25
+    BEAST_III_L = 26
+    PRETENDER = 28
+    BEAST_IV = 29
+    BEAST = 33
+    OTHER = 1000
+    ALL = 1001
+    EXTRA1 = 1004
+    EXTRA2 = 1005
+
+
+class NiceSvtClassAttriType(StrEnum):
+    """Svt Class Attri Type"""
+
+    saber = "saber"
+    archer = "archer"
+    lancer = "lancer"
+    rider = "rider"
+    caster = "caster"
+    assassin = "assassin"
+    berserker = "berserker"
+    shielder = "shielder"
+    ruler = "ruler"
+    alterego = "alterego"
+    avenger = "avenger"
+    saber2 = "saber2"
+    archer2 = "archer2"
+    lancer2 = "lancer2"
+    rider2 = "rider2"
+    caster2 = "caster2"
+    assassin2 = "assassin2"
+    berserker2 = "berserker2"
+    beastIi = "beastIi"
+    beastI = "beastI"
+    mooncancer = "mooncancer"
+    beastIiiR = "beastIiiR"
+    foreigner = "foreigner"
+    beastIiiL = "beastIiiL"
+    pretender = "pretender"
+    beastIv = "beastIv"
+    beast = "beast"
+    other = "other"
+    all = "all"
+    extra1 = "extra1"
+    extra2 = "extra2"
+
+
+SVT_CLASS_ATTRI_TYPE_NAME: dict[int, NiceSvtClassAttriType] = {
+    1: NiceSvtClassAttriType.saber,
+    2: NiceSvtClassAttriType.archer,
+    3: NiceSvtClassAttriType.lancer,
+    4: NiceSvtClassAttriType.rider,
+    5: NiceSvtClassAttriType.caster,
+    6: NiceSvtClassAttriType.assassin,
+    7: NiceSvtClassAttriType.berserker,
+    8: NiceSvtClassAttriType.shielder,
+    9: NiceSvtClassAttriType.ruler,
+    10: NiceSvtClassAttriType.alterego,
+    11: NiceSvtClassAttriType.avenger,
+    13: NiceSvtClassAttriType.saber2,
+    14: NiceSvtClassAttriType.archer2,
+    15: NiceSvtClassAttriType.lancer2,
+    16: NiceSvtClassAttriType.rider2,
+    17: NiceSvtClassAttriType.caster2,
+    18: NiceSvtClassAttriType.assassin2,
+    19: NiceSvtClassAttriType.berserker2,
+    20: NiceSvtClassAttriType.beastIi,
+    22: NiceSvtClassAttriType.beastI,
+    23: NiceSvtClassAttriType.mooncancer,
+    24: NiceSvtClassAttriType.beastIiiR,
+    25: NiceSvtClassAttriType.foreigner,
+    26: NiceSvtClassAttriType.beastIiiL,
+    28: NiceSvtClassAttriType.pretender,
+    29: NiceSvtClassAttriType.beastIv,
+    33: NiceSvtClassAttriType.beast,
+    1000: NiceSvtClassAttriType.other,
+    1001: NiceSvtClassAttriType.all,
+    1004: NiceSvtClassAttriType.extra1,
+    1005: NiceSvtClassAttriType.extra2,
 }
 
 
@@ -7593,6 +7735,11 @@ class BattleBranchSkillCondBranchType(IntEnum):
     None_ = 0
     IsSelfTarget = 1
     Individuality = 2
+    CondType3 = 3
+
+
+BattleBranchSkillCondBranchType.None_._add_alias_("None")
+BattleBranchSkillCondBranchType.CondType3._add_alias_("CondType_3")
 
 
 class NiceBattleBranchSkillCondBranchType(StrEnum):
@@ -7601,6 +7748,7 @@ class NiceBattleBranchSkillCondBranchType(StrEnum):
     none = "none"
     isSelfTarget = "isSelfTarget"
     individuality = "individuality"
+    condType3 = "condType3"
 
 
 BATTLE_BRANCH_SKILL_COND_BRANCH_TYPE_NAME: dict[
@@ -7609,6 +7757,7 @@ BATTLE_BRANCH_SKILL_COND_BRANCH_TYPE_NAME: dict[
     0: NiceBattleBranchSkillCondBranchType.none,
     1: NiceBattleBranchSkillCondBranchType.isSelfTarget,
     2: NiceBattleBranchSkillCondBranchType.individuality,
+    3: NiceBattleBranchSkillCondBranchType.condType3,
 }
 
 
@@ -7785,6 +7934,9 @@ class QuestAfterActionCommand(IntEnum):
     BLANK_EARTH_OBJECT_HIDE_QUICK = 1010
     BLANK_EARTH_OBJECT_DISP_QUICK = 1011
     BLANK_EARTH_OBJECT_ANIM_QUICK = 1012
+    BLANK_EARTH_INIT_FOCUS_SPOT = 1020
+    BLANK_EARTH_INIT_FOCUS_COORD = 1021
+    BLANK_EARTH_INIT_FOCUS_GIMMICK = 1022
     EVENT_EFFECT_PLAY = 1100
     CHANGE_DISP_STATE_QUEST_BOARD = 1200
     EVENT_UI_DISABLE = 1300
@@ -7870,6 +8022,9 @@ class NiceQuestAfterActionCommand(StrEnum):
     blankEarthObjectHideQuick = "blankEarthObjectHideQuick"
     blankEarthObjectDispQuick = "blankEarthObjectDispQuick"
     blankEarthObjectAnimQuick = "blankEarthObjectAnimQuick"
+    blankEarthInitFocusSpot = "blankEarthInitFocusSpot"
+    blankEarthInitFocusCoord = "blankEarthInitFocusCoord"
+    blankEarthInitFocusGimmick = "blankEarthInitFocusGimmick"
     eventEffectPlay = "eventEffectPlay"
     changeDispStateQuestBoard = "changeDispStateQuestBoard"
     eventUiDisable = "eventUiDisable"
@@ -7953,6 +8108,9 @@ QUEST_AFTER_ACTION_COMMAND_NAME: dict[int, NiceQuestAfterActionCommand] = {
     1010: NiceQuestAfterActionCommand.blankEarthObjectHideQuick,
     1011: NiceQuestAfterActionCommand.blankEarthObjectDispQuick,
     1012: NiceQuestAfterActionCommand.blankEarthObjectAnimQuick,
+    1020: NiceQuestAfterActionCommand.blankEarthInitFocusSpot,
+    1021: NiceQuestAfterActionCommand.blankEarthInitFocusCoord,
+    1022: NiceQuestAfterActionCommand.blankEarthInitFocusGimmick,
     1100: NiceQuestAfterActionCommand.eventEffectPlay,
     1200: NiceQuestAfterActionCommand.changeDispStateQuestBoard,
     1300: NiceQuestAfterActionCommand.eventUiDisable,
@@ -8317,4 +8475,82 @@ EVENT_STATUS_TYPE_NAME: dict[int, NiceEventStatusType] = {
     8: NiceEventStatusType.viewOpeningMovie,
     9: NiceEventStatusType.raidParticipate,
     10: NiceEventStatusType.getItemFromBoxGacha,
+}
+
+
+class OpeningMovieFlag(IntEnum):
+    DISPLAY_SEEK_BAR = 1
+
+
+class NiceOpeningMovieFlag(StrEnum):
+    """Opening Movie Flag"""
+
+    displaySeekBar = "displaySeekBar"
+
+
+OPENING_MOVIE_FLAG_NAME: dict[int, NiceOpeningMovieFlag] = {
+    1: NiceOpeningMovieFlag.displaySeekBar,
+}
+
+
+class OpeningMovieMaterialPosType(IntEnum):
+    NONE = 0
+    MAIN_RECORD_TOP = 1
+    STORY_BOTTOM = 2
+    QUEST_SCRIPT = 3
+
+
+class NiceOpeningMovieMaterialPosType(StrEnum):
+    """Opening Movie Material Position Type"""
+
+    none = "none"
+    mainRecordTop = "mainRecordTop"
+    storyBottom = "storyBottom"
+    questScript = "questScript"
+
+
+OPENING_MOVIE_MATERIAL_POS_TYPE_NAME: dict[int, NiceOpeningMovieMaterialPosType] = {
+    0: NiceOpeningMovieMaterialPosType.none,
+    1: NiceOpeningMovieMaterialPosType.mainRecordTop,
+    2: NiceOpeningMovieMaterialPosType.storyBottom,
+    3: NiceOpeningMovieMaterialPosType.questScript,
+}
+
+
+class OpeningMovieTiming(IntEnum):
+    ALL = 0
+    TITLE = 1
+    TERMINAL_NOTICE_AFTER = 2
+    BLANK_EARTH_ACTION_END = 3
+    BLANK_EARTH_SPOT_OPEN = 4
+    AREA_BOARD_TAP = 5
+    GRAND_QUEST_CLASS_SELECT_SETUP = 6
+    MOVIE_TIMING_20251220 = 7
+    TITLE_LOGIN_AFTER = 8
+
+
+class NiceOpeningMovieTiming(StrEnum):
+    """Opening Movie Timing"""
+
+    all = "all"
+    title_ = "title"
+    terminalNoticeAfter = "terminalNoticeAfter"
+    blankEarthActionEnd = "blankEarthActionEnd"
+    blankEarthSpotOpen = "blankEarthSpotOpen"
+    areaBoardTap = "areaBoardTap"
+    grandQuestClassSelectSetup = "grandQuestClassSelectSetup"
+    movieTiming20251220 = "movieTiming20251220"
+    titleLoginAfter = "titleLoginAfter"
+
+
+OPENING_MOVIE_TIMING_NAME: dict[int, NiceOpeningMovieTiming] = {
+    0: NiceOpeningMovieTiming.all,
+    1: NiceOpeningMovieTiming.title_,
+    2: NiceOpeningMovieTiming.terminalNoticeAfter,
+    3: NiceOpeningMovieTiming.blankEarthActionEnd,
+    4: NiceOpeningMovieTiming.blankEarthSpotOpen,
+    5: NiceOpeningMovieTiming.areaBoardTap,
+    6: NiceOpeningMovieTiming.grandQuestClassSelectSetup,
+    7: NiceOpeningMovieTiming.movieTiming20251220,
+    8: NiceOpeningMovieTiming.titleLoginAfter,
 }

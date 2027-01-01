@@ -1,6 +1,6 @@
 from typing import Any, Iterable, Mapping, Type, Union
 
-import orjson
+import meteorjson
 from fastapi.responses import Response
 from pydantic import BaseModel
 
@@ -83,5 +83,5 @@ def pretty_print_response(data: Any) -> Response:
     Convert data to a Starlette Response object with pretty printed json data.
     """
     return Response(
-        orjson.dumps(data, option=orjson.OPT_INDENT_2), media_type=JSON_MIME
+        meteorjson.dumps(data, option=meteorjson.OPT_INDENT_2), media_type=JSON_MIME
     )

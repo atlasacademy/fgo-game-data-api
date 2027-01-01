@@ -73,10 +73,11 @@ async def get_script_search(
 
     stmt = (
         select(
-            ScriptFileList.c.scriptFileName.distinct().label("scriptId"),
+            ScriptFileList.c.scriptFileName.label("scriptId"),
             score.label("score"),
             snippets.label("snippets"),
         )
+        .distinct()
         .where(and_(*where_conds))
         .order_by(score.desc())
         .limit(limit_result)

@@ -72,9 +72,10 @@ async def get_quest_detail(
     questSelect: list[int],
     questHash: str | None = None,
     rayshift_fallback: bool = True,
+    stage_call_ids: set[int] | None = None,
 ) -> list[QuestDetail]:
     db_quest_detail = await get_rayshift_quest_db(
-        conn, quest_id, phase, questSelect, questHash
+        conn, quest_id, phase, questSelect, questHash, stage_call_ids=stage_call_ids
     )
     if db_quest_detail:
         return db_quest_detail

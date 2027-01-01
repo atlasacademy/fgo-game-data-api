@@ -1,6 +1,6 @@
 from hashlib import sha1
 
-import orjson
+import meteorjson
 
 from ..schemas.rayshift import Deck, QuestDetail
 
@@ -20,7 +20,7 @@ def get_quest_enemy_hash_v1(quest_detail: QuestDetail) -> str:
 
     enemy_count_hash = len(all_npc_ids) % 100
     npc_id_hash = sum(i % 100 for i in all_npc_ids) // len(all_npc_ids)
-    sha1_hash = sha1(orjson.dumps(enemy_data)).hexdigest()[:7]
+    sha1_hash = sha1(meteorjson.dumps(enemy_data)).hexdigest()[:7]
 
     return f"1_{enemy_count_hash:>02}{npc_id_hash:>02}_{sha1_hash}"
 

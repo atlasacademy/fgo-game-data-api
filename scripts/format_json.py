@@ -1,16 +1,16 @@
 import argparse
 from pathlib import Path
 
-import orjson
+import meteorjson
 
 
 def format_file(path: Path) -> None:
     print(f"Formatting {path.name} ... ", end="")
     with open(path, "rb") as f:
-        content = orjson.loads(f.read())
-    orjson_opts = orjson.OPT_INDENT_2 | orjson.OPT_APPEND_NEWLINE
+        content = meteorjson.loads(f.read())
+    meteorjson_opts = meteorjson.OPT_INDENT_2 | meteorjson.OPT_APPEND_NEWLINE
     with open(path, "wb") as f:
-        f.write(orjson.dumps(content, option=orjson_opts))
+        f.write(meteorjson.dumps(content, option=meteorjson_opts))
     print("Done")
 
 

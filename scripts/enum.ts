@@ -183,6 +183,8 @@ export enum NiceFuncType {
     SET_BATTLE_MISSION_VALUE_AS_MAX = "setBattleMissionValueAsMax",
     ADD_STATE_USER_EQUIP_SKILL_AVAILABLE = "addStateUserEquipSkillAvailable",
     ADD_STATE_SHORT_USER_EQUIP_SKILL_AVAILABLE = "addStateShortUserEquipSkillAvailable",
+    SET_NP = "setNp",
+    SET_NPTURN = "setNpturn",
 }
 
 export enum NiceFuncTargetType {
@@ -464,6 +466,8 @@ export enum NiceBuffType {
     ADD_MAX_BATTLE_POINT = "addMaxBattlePoint",
     SUB_MAX_BATTLE_POINT = "subMaxBattlePoint",
     SELFTURNPROGRESS_FUNCTION = "selfturnprogressFunction",
+    BUFFTYPE_252 = "bufftype252",
+    ENEMY_TURN_END_FUNCTION = "enemyTurnEndFunction",
     TO_FIELD_CHANGE_FIELD = "toFieldChangeField",
     TO_FIELD_AVOID_BUFF = "toFieldAvoidBuff",
     TO_FIELD_SUB_INDIVIDUALITY_FIELD = "toFieldSubIndividualityField",
@@ -652,6 +656,8 @@ export enum NiceBuffAction {
     LIMIT_MIN_NP = "limitMinNp",
     MAX_BATTLE_POINT = "maxBattlePoint",
     FUNCTION_SELFTURNPROGRESS = "functionSelfturnprogress",
+    BUFFTYPE_252 = "bufftype252",
+    FUNCTION_ENEMY_TURN_END = "functionEnemyTurnEnd",
 }
 
 export enum NiceBuffLimit {
@@ -842,6 +848,7 @@ export enum NiceDataValsType {
     BattlePointValue = "battlePointValue",
     BattlePointUiUpdateType = "battlePointUiUpdateType",
     BattlePointOverwrite = "battlePointOverwrite",
+    BattlePointUIUpdateOnTactical = "battlePointUIUpdateOnTactical",
     CheckOverChargeStageRange = "checkOverChargeStageRange",
     CheckBattlePointPhaseRange = "checkBattlePointPhaseRange",
     StartingPosition = "startingPosition",
@@ -903,6 +910,7 @@ export enum NiceDataValsType {
     BackStepTargets = "backStepTargets",
     ReplacePositionTargets = "replacePositionTargets",
     ApplySupportSvt = "applySupportSvt",
+    ApplyPlayerSvt = "applyPlayerSvt",
     ApplyHighestValueInFieldGroup = "applyHighestValueInFieldGroup",
     IsClassIconChangeSaveGrand = "isClassIconChangeSaveGrand",
     ExecuteEffectId = "executeEffectId",
@@ -948,6 +956,11 @@ export enum NiceDataValsType {
     TypeIndividualityEachFunc = "typeIndividualityEachFunc",
     NotRemoveOnShift = "notRemoveOnShift",
     ExecuteForEachTargetFuncExecution = "executeForEachTargetFuncExecution",
+    TriggeredTargetNpRange = "triggeredTargetNpRange",
+    TriggeredStarRange = "triggeredStarRange",
+    CheckSelectedNpRange = "checkSelectedNpRange",
+    TriggeredTargetNpTurnRange = "triggeredTargetNpTurnRange",
+    CheckSelectedNpTurnRange = "checkSelectedNpTurnRange",
 }
 
 export enum NiceClassRelationOverwriteType {
@@ -1042,8 +1055,8 @@ export enum NiceShopType {
     EVENT_SVT_EQUIP = "eventSvtEquip",
     EXCHANGE_SVT_COIN = "exchangeSvtCoin",
     CLASS_BOARD_RESET = "classBoardReset",
-    EX_ROOM_SHOP = "exRoomShop",
-    EX_ROOM_SHOP_DAILY = "exRoomShopDaily",
+    ANGELIC_BAZAAR = "angelicBazaar",
+    ANGELIC_BAZAAR_DAILY = "angelicBazaarDaily",
 }
 
 export enum NicePayType {
@@ -1391,6 +1404,7 @@ export enum NiceCondType {
     FAVORITE_SVT_ID_EQUAL = "favoriteSvtIdEqual",
     EVENT_BALLOT_SUBMITTED = "eventBallotSubmitted",
     EVENT_BALLOT_NOT_SUBMITTED = "eventBallotNotSubmitted",
+    SVT_OFFICIALLY_JOIN = "svtOfficiallyJoin",
 }
 
 export enum NiceVoiceCondType {
@@ -1791,6 +1805,7 @@ export enum NiceWarOverwriteType {
     MATERIAL_HEADER_IMG_ID = "materialHeaderImgId",
     MATERIAL_GALLERY_HEADER_IMG_ID = "materialGalleryHeaderImgId",
     STAND_FIGURE_VISIBLE = "standFigureVisible",
+    CHAPTER_NEXT_ICON_POS = "chapterNextIconPos",
 }
 
 export enum NiceAiCond {
@@ -2068,7 +2083,7 @@ export enum NiceMissionType {
     LIMITED = "limited",
     COMPLETE = "complete",
     RANDOM = "random",
-    EX_ROOM = "exRoom",
+    HELLISH_ORDEAL = "hellishOrdeal",
 }
 
 export enum NiceMissionRewardType {
@@ -2435,6 +2450,7 @@ export enum NiceGachaFlag {
     PC_MESSAGE = "pcMessage",
     BONUS_SELECT = "bonusSelect",
     DISPLAY_FEATURED_SVT = "displayFeaturedSvt",
+    FLAG_6 = "flag6",
 }
 
 export enum NiceEventSvtType {
@@ -2453,6 +2469,7 @@ export enum NiceSvtDeadType {
     ENERGY = "energy",
     CRYSTAL = "crystal",
     EXPLOSION = "explosion",
+    MELT = "melt",
 }
 
 export enum NiceAiAllocationSvtFlag {
@@ -2518,9 +2535,9 @@ export enum NiceItemTransitionType {
     REVIVAL_ITEM = "revivalItem",
     BLANK_EARTH_SCENARIO = "blankEarthScenario",
     LOGIN_BONUS = "loginBonus",
-    EX_ROOM_QUEST = "exRoomQuest",
-    EX_ROOM_MISSION = "exRoomMission",
-    EX_ROOM_SHOP = "exRoomShop",
+    HELLISH_QUEST = "hellishQuest",
+    HELLISH_MISSION = "hellishMission",
+    ANGELIC_BAZAAR = "angelicBazaar",
 }
 
 export enum NiceItemTransitionTargetValue {
@@ -2555,6 +2572,40 @@ export enum NiceSvtClassGroupType {
     NORMAL = "normal",
     OTHER = "other",
     ALL = "all",
+}
+
+export enum NiceSvtClassAttriType {
+    SABER = "saber",
+    ARCHER = "archer",
+    LANCER = "lancer",
+    RIDER = "rider",
+    CASTER = "caster",
+    ASSASSIN = "assassin",
+    BERSERKER = "berserker",
+    SHIELDER = "shielder",
+    RULER = "ruler",
+    ALTEREGO = "alterego",
+    AVENGER = "avenger",
+    SABER_2 = "saber2",
+    ARCHER_2 = "archer2",
+    LANCER_2 = "lancer2",
+    RIDER_2 = "rider2",
+    CASTER_2 = "caster2",
+    ASSASSIN_2 = "assassin2",
+    BERSERKER_2 = "berserker2",
+    BEAST_II = "beastIi",
+    BEAST_I = "beastI",
+    MOONCANCER = "mooncancer",
+    BEAST_III_R = "beastIiiR",
+    FOREIGNER = "foreigner",
+    BEAST_III_L = "beastIiiL",
+    PRETENDER = "pretender",
+    BEAST_IV = "beastIv",
+    BEAST = "beast",
+    OTHER = "other",
+    ALL = "all",
+    EXTRA1 = "extra1",
+    EXTRA2 = "extra2",
 }
 
 export enum NiceEventMissionCondDetailType {
@@ -2635,6 +2686,7 @@ export enum NiceBattleBranchSkillCondBranchType {
     None_ = "none",
     IsSelfTarget = "isSelfTarget",
     Individuality = "individuality",
+    CondType3 = "condType3",
 }
 
 export enum NiceFuncTriggerActorTargetFlag {
@@ -2741,6 +2793,9 @@ export enum NiceQuestAfterActionCommand {
     BLANK_EARTH_OBJECT_HIDE_QUICK = "blankEarthObjectHideQuick",
     BLANK_EARTH_OBJECT_DISP_QUICK = "blankEarthObjectDispQuick",
     BLANK_EARTH_OBJECT_ANIM_QUICK = "blankEarthObjectAnimQuick",
+    BLANK_EARTH_INIT_FOCUS_SPOT = "blankEarthInitFocusSpot",
+    BLANK_EARTH_INIT_FOCUS_COORD = "blankEarthInitFocusCoord",
+    BLANK_EARTH_INIT_FOCUS_GIMMICK = "blankEarthInitFocusGimmick",
     EVENT_EFFECT_PLAY = "eventEffectPlay",
     CHANGE_DISP_STATE_QUEST_BOARD = "changeDispStateQuestBoard",
     EVENT_UI_DISABLE = "eventUiDisable",
@@ -2859,4 +2914,27 @@ export enum NiceEventStatusType {
     VIEW_OPENING_MOVIE = "viewOpeningMovie",
     RAID_PARTICIPATE = "raidParticipate",
     GET_ITEM_FROM_BOX_GACHA = "getItemFromBoxGacha",
+}
+
+export enum NiceOpeningMovieFlag {
+    DISPLAY_SEEK_BAR = "displaySeekBar",
+}
+
+export enum NiceOpeningMovieMaterialPosType {
+    NONE = "none",
+    MAIN_RECORD_TOP = "mainRecordTop",
+    STORY_BOTTOM = "storyBottom",
+    QUEST_SCRIPT = "questScript",
+}
+
+export enum NiceOpeningMovieTiming {
+    ALL = "all",
+    TITLE = "title",
+    TERMINAL_NOTICE_AFTER = "terminalNoticeAfter",
+    BLANK_EARTH_ACTION_END = "blankEarthActionEnd",
+    BLANK_EARTH_SPOT_OPEN = "blankEarthSpotOpen",
+    AREA_BOARD_TAP = "areaBoardTap",
+    GRAND_QUEST_CLASS_SELECT_SETUP = "grandQuestClassSelectSetup",
+    MOVIE_TIMING_20251220 = "movieTiming20251220",
+    TITLE_LOGIN_AFTER = "titleLoginAfter",
 }
